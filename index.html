@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عروض وي مع المهندس — كارت رقمي وباقات الموبايل</title>
+  <title>عروض وي مع المهندس — باقات الموبايل</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -39,23 +39,23 @@
     body {
       font-family: 'Cairo', sans-serif;
       background:
-        radial-gradient(circle at 15% 10%, rgba(162, 28, 175, 0.22), transparent 38%),
-        radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(56, 20, 92, 0.45), transparent 50%),
+        radial-gradient(circle at 15% 10%, rgba(162, 28, 175, 0.2), transparent 38%),
+        radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.16), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(56, 20, 92, 0.42), transparent 50%),
         #0E0718;
       color: #F8FAFC;
       min-height: 100vh;
     }
 
     .luxury-glass {
-      background: linear-gradient(145deg, rgba(34, 10, 58, 0.88), rgba(18, 9, 32, 0.94));
+      background: linear-gradient(145deg, rgba(34, 10, 58, 0.88), rgba(18, 9, 32, 0.95));
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(252, 211, 77, 0.24);
     }
 
     .gold-border-card {
-      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      border: 1.5px solid rgba(245, 158, 11, 0.52);
       box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 158, 11, 0.14);
     }
 
@@ -68,7 +68,7 @@
 
     .gold-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.38);
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.36);
       filter: brightness(1.05);
     }
 
@@ -80,7 +80,7 @@
 
     .we-btn:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(112, 26, 117, 0.45);
+      box-shadow: 0 8px 24px rgba(112, 26, 117, 0.42);
       filter: brightness(1.08);
     }
 
@@ -88,17 +88,17 @@
       background: conic-gradient(from 140deg, #F59E0B, #FCD34D, #C026D3, #7E22CE, #F59E0B);
     }
 
-    .subpage-view {
+    .page-view {
       display: none;
-      animation: subpageFadeIn 0.25s ease;
+      animation: pageFadeIn 0.22s ease;
     }
 
-    .subpage-view.active-subpage {
+    .page-view.active-page {
       display: block;
     }
 
-    @keyframes subpageFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
   </style>
@@ -112,13 +112,14 @@
   </div>
 
   <main class="max-w-xl mx-auto px-4 py-6 sm:py-8">
-    <!-- الصفحة 1: الكارت الرئيسي + القائمة السريعة -->
-    <div id="subPage1" class="subpage-view active-subpage space-y-4">
-      <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-7 relative overflow-hidden shadow-purpleGlow">
+
+    <!-- الصفحة 1: الواجهة الرئيسية الهادئة -->
+    <div id="page1" class="page-view active-page space-y-4">
+      <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-7 shadow-purpleGlow">
         <div class="flex items-center justify-between gap-2 mb-5">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-goldLight text-xs font-extrabold">
-            <i class="fa-solid fa-crown text-goldPrimary"></i>
-            <span>كارت أعمال رقمي ملكي • WE</span>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="availabilityDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="availabilityLabel" class="font-extrabold text-emerald-300">متاح للرد الفوري الآن</span>
           </div>
 
           <button type="button" onclick="openQrModal()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
@@ -127,8 +128,7 @@
           </button>
         </div>
 
-        <div class="flex flex-col items-center text-center mb-5">
-          <!-- اللوجو هو زر الأدمن السري (نقر مزدوج أو ضغط مطول) -->
+        <div class="flex flex-col items-center text-center mb-6">
           <button
             type="button"
             id="adminLogoTrigger"
@@ -137,178 +137,170 @@
             onpointerdown="startLogoLongPress()"
             onpointerup="cancelLogoLongPress()"
             onpointerleave="cancelLogoLongPress()"
-            aria-label="شعار عروض وي الملكي"
+            aria-label="شعار عروض وي"
             class="group relative mb-4 rounded-full p-1 aw-badge-ring shadow-goldGlow focus:outline-none cursor-pointer transition-transform duration-200 hover:scale-105"
           >
             <div id="avatarContainer" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#1C0B32] flex flex-col items-center justify-center overflow-hidden select-none">
               <img
                 id="avatarCustomImg"
                 src="assets/logo.jpg"
-                alt="لوجو WE الملكي"
+                alt="لوجو WE"
                 class="w-full h-full object-cover"
                 onerror="handleLogoImageError(this)"
               />
               <div id="avatarFallbackBadge" class="hidden flex-col items-center justify-center w-full h-full bg-gradient-to-b from-[#38145C] to-[#160828] px-1">
                 <i class="fa-solid fa-crown text-goldLight text-sm mb-0.5"></i>
                 <span id="avatarLogoText" class="text-xl sm:text-2xl font-black tracking-wider text-goldLight leading-none">WE</span>
-                <span class="text-[8px] font-bold tracking-widest text-amber-200/80 mt-0.5">ROYALTY</span>
               </div>
             </div>
-            <span class="w-5 h-5 rounded-full bg-emerald-400 border-2 border-obsidian shadow absolute bottom-1 right-1"></span>
+            <span class="w-4 h-4 rounded-full bg-emerald-400 border-2 border-obsidian shadow absolute bottom-1 right-1"></span>
           </button>
 
           <h1 id="profileName" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-1">
             عروض وي مع المهندس
           </h1>
-          <p id="profileTitle" class="text-sm sm:text-base font-bold text-goldLight mb-1">
-            مستشار باقات الموبايل والإنترنت المنزلي
+          <p id="profileTitle" class="text-sm font-bold text-goldLight mb-2">
+            تفعيل باقات الموبايل الشهرية ومتابعة التجديد
           </p>
-          <p id="profileBranch" class="text-xs text-slate-300 mb-3">
-            المبيعات والمتابعة المباشرة • WE Egypt
-          </p>
-
-          <div id="smartStatusBar" class="w-full mb-3 p-2.5 rounded-2xl bg-white/[0.04] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <div class="flex items-center gap-2">
-              <span id="availabilityDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-              <span id="availabilityLabel" class="font-extrabold text-emerald-300">متاح للرد الفوري الآن</span>
-            </div>
-            <span id="nextActivationCycleLabel" class="font-bold text-goldLight">
-              التفعيل القادم: جاري الحساب...
-            </span>
-          </div>
-
-          <p id="profileBio" class="text-xs sm:text-sm text-slate-200/90 leading-relaxed w-full bg-white/[0.03] border border-white/10 rounded-2xl px-4 py-3">
-            تفعيل فوري لباقات الموبايل الشهرية، متابعة مواعيد التجديد، وترشيح أنسب باقة حسب استهلاكك للإنترنت والدقائق بأفضل قيمة.
+          <p id="profileBio" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
+            اختر الباقة المناسبة لاستخدامك وابدأ التفعيل المباشر عبر واتساب.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
-          <button type="button" onclick="goToSubPage(2, 'categoriesSection')" class="gold-btn py-3.5 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <button type="button" onclick="navigateToPage('page2')" class="gold-btn py-3.5 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-sim-card text-base"></i>
-            <span>عرض جميع الباقات</span>
+            <span>الباقات الشهرية (<span id="homePkgCount">11</span>)</span>
           </button>
 
-          <a id="whatsappDirectBtn" href="https://wa.me/201550000000" target="_blank" rel="noopener noreferrer" class="we-btn text-white py-3.5 px-4 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2">
+          <a id="whatsappDirectBtn" href="https://wa.me/201507479666" target="_blank" rel="noopener noreferrer" class="we-btn text-white py-3.5 px-4 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2">
             <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
-            <span>تواصل واتساب مباشر</span>
+            <span>تواصل واتساب</span>
           </a>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5 mb-4 text-xs">
-          <a id="callDirectBtn" href="tel:+201550000000" class="py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-phone text-goldPrimary"></i>
-            <span>اتصال</span>
-          </a>
-          <button type="button" onclick="copyPhoneNumber()" class="py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i class="fa-regular fa-copy text-goldPrimary"></i>
-            <span>نسخ الرقم</span>
-          </button>
-          <button type="button" onclick="shareDigitalCard()" class="py-2.5 px-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i class="fa-solid fa-share-nodes text-goldPrimary"></i>
-            <span>مشاركة</span>
-          </button>
-        </div>
-
-        <div id="publicContactInfoBox" class="rounded-2xl bg-obsidian/70 border border-white/10 p-3.5 text-xs text-slate-300 space-y-2">
-          <div id="publicPhoneRow" class="flex items-center justify-between gap-2">
-            <span class="text-slate-400">رقم التواصل:</span>
-            <span id="displayPhoneText" dir="ltr" class="font-mono font-bold text-goldLight">201550000000</span>
-          </div>
-          <div id="publicPaymentRow" class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-            <span class="text-slate-400">وسيلة الدفع والشحن:</span>
-            <span id="displayPaymentText" class="font-bold text-emerald-300">فودافون كاش / إنستاباي</span>
-          </div>
         </div>
       </section>
 
-      <!-- قائمة الانتقال المدمجة أسفل الكارت -->
       <section class="luxury-glass rounded-3xl p-4 sm:p-5 border border-white/10 space-y-2.5">
-        <button type="button" onclick="goToSubPage(2, 'categoriesSection')" class="we-btn text-white w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-black flex items-center justify-between cursor-pointer">
-          <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-goldPrimary"></i><span>اختر فئة الباقات لعرضها</span></span>
+        <button type="button" onclick="navigateToPage('page2')" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-goldPrimary/35 text-white text-xs sm:text-sm font-extrabold flex items-center justify-between transition cursor-pointer">
+          <span class="flex items-center gap-2.5">
+            <i class="fa-solid fa-layer-group text-goldPrimary"></i>
+            <span>صفحة الباقات والفئات</span>
+          </span>
           <i class="fa-solid fa-arrow-left text-xs text-goldLight"></i>
         </button>
 
-        <button type="button" onclick="goToSubPage(2, 'advisorSection')" class="w-full py-3 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-goldPrimary/35 text-white text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer">
-          <span class="flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-goldPrimary"></i><span>المساعد الذكي لاختيار الباقة</span></span>
+        <button type="button" onclick="navigateToPage('page3')" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white text-xs sm:text-sm font-extrabold flex items-center justify-between transition cursor-pointer">
+          <span class="flex items-center gap-2.5">
+            <i class="fa-solid fa-wand-magic-sparkles text-goldPrimary"></i>
+            <span>صفحة المساعد الذكي لاختيار الباقة</span>
+          </span>
           <i class="fa-solid fa-arrow-left text-xs text-goldPrimary"></i>
         </button>
 
-        <button type="button" onclick="goToSubPage(3, 'faqSection')" class="w-full py-3 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer">
-          <span class="flex items-center gap-2"><i class="fa-solid fa-circle-question text-goldPrimary"></i><span>أسئلة شائعة قبل الاشتراك</span></span>
+        <button type="button" onclick="navigateToPage('page4')" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 text-xs sm:text-sm font-extrabold flex items-center justify-between transition cursor-pointer">
+          <span class="flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-question text-goldPrimary"></i>
+            <span>صفحة الأسئلة الشائعة والتواصل</span>
+          </span>
           <i class="fa-solid fa-arrow-left text-xs text-slate-400"></i>
         </button>
-
-        <button type="button" onclick="showPage2AndPage3Together()" class="gold-btn w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer">
-          <i class="fa-solid fa-table-cells-large"></i>
-          <span>تفاصيل (عرض صفحة 2 وصفحة 3)</span>
-        </button>
       </section>
-
-      <footer class="text-center text-xs text-slate-400 pt-1">
-        <p>عروض وي مع المهندس • كارت أعمال رقمي تفاعلي</p>
-      </footer>
     </div>
 
-    <!-- الصفحة 2: الباقات الشهرية + المساعد الذكي -->
-    <div id="subPage2" class="subpage-view space-y-5">
-      <section id="categoriesSection" class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <div class="flex flex-col gap-3">
+    <!-- الصفحة 2: الباقات الشهرية (11 باقة) -->
+    <div id="page2" class="page-view space-y-4">
+      <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
-            <span class="text-xs font-extrabold text-goldPrimary uppercase tracking-wider">الباقات الشهرية المتاحة</span>
-            <h2 class="text-xl font-black text-white mt-0.5">اختر فئة الباقة المناسبة لاستخدامك</h2>
+            <span class="text-[11px] font-extrabold text-goldPrimary">الباقات الشهرية</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">اختر الباقة المناسبة</h2>
           </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="navigateToPage('page3')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-goldLight cursor-pointer">
+              المساعد الذكي
+            </button>
+            <button type="button" onclick="navigateToPage('page1')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-goldLight flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>الرئيسية</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2 bg-obsidian/65 p-3 rounded-2xl border border-white/10 text-xs">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <input type="text" id="packageSearchInput" oninput="renderPackages()" placeholder="ابحث باسم الباقة أو الجيجا..." class="rounded-xl bg-white/[0.05] border border-white/15 focus:border-goldPrimary px-3 py-2 text-xs text-white placeholder:text-slate-400 outline-none w-full" />
+            <input type="text" id="packageSearchInput" oninput="renderPackages()" placeholder="ابحث باسم الباقة أو الجيجا أو الدقائق..." class="rounded-xl bg-white/[0.05] border border-white/15 focus:border-goldPrimary px-3 py-2 text-xs text-white placeholder:text-slate-400 outline-none w-full" />
             <select id="packageSortSelect" onchange="renderPackages()" class="rounded-xl bg-[#160D2B] border border-white/15 focus:border-goldPrimary px-3 py-2 text-xs text-white outline-none w-full">
               <option value="default">الترتيب الافتراضي</option>
               <option value="price-asc">السعر: من الأقل للأعلى</option>
               <option value="price-desc">السعر: من الأعلى للأقل</option>
+              <option value="quota-desc">الجيجا: من الأعلى للأقل</option>
             </select>
           </div>
+          <input type="tel" id="orderTargetLineInput" dir="ltr" placeholder="رقم التفعيل على الخط (اختياري — مثال: 01507479666)" class="rounded-xl bg-white/[0.05] border border-white/15 focus:border-goldPrimary px-3 py-2 text-xs text-white placeholder:text-slate-400 text-right font-mono outline-none w-full" />
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button type="button" onclick="filterCategory('all')" data-cat-btn="all" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-goldPrimary/70 transition cursor-pointer">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-goldLight">جميع الباقات</span>
-              <span id="count-all" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-goldPrimary text-obsidian">7</span>
-            </div>
-            <p class="text-[11px] text-slate-300">عرض كافة العروض</p>
-          </button>
-
           <button type="button" onclick="filterCategory('starter')" data-cat-btn="starter" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-white/10 hover:border-goldPrimary/40 transition cursor-pointer">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-extrabold text-white">باقات التوفير</span>
-              <span id="count-starter" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">2</span>
+              <span id="count-starter" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">3</span>
             </div>
-            <p class="text-[11px] text-slate-300">استخدام خفيف ويومي</p>
+            <p class="text-[11px] text-slate-300">200 إلى 315 جنيه</p>
           </button>
 
           <button type="button" onclick="filterCategory('mid')" data-cat-btn="mid" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-white/10 hover:border-goldPrimary/40 transition cursor-pointer">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-extrabold text-white">الباقات المتوسطة</span>
-              <span id="count-mid" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">3</span>
+              <span id="count-mid" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">4</span>
             </div>
-            <p class="text-[11px] text-slate-300">WE Gold وعائلات</p>
+            <p class="text-[11px] text-slate-300">400 إلى 640 جنيه</p>
           </button>
 
           <button type="button" onclick="filterCategory('royal')" data-cat-btn="royal" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-white/10 hover:border-goldPrimary/40 transition cursor-pointer">
             <div class="flex items-center justify-between mb-1">
               <span class="text-xs font-extrabold text-white">الباقات الملكية</span>
-              <span id="count-royal" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">2</span>
+              <span id="count-royal" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">4</span>
             </div>
-            <p class="text-[11px] text-slate-300">إنترنت كبير وأولوية عالية</p>
+            <p class="text-[11px] text-slate-300">710 إلى 980 جنيه</p>
+          </button>
+
+          <button type="button" onclick="filterCategory('all')" data-cat-btn="all" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-goldPrimary/70 transition cursor-pointer">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-extrabold text-goldLight">جميع الباقات</span>
+              <span id="count-all" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-goldPrimary text-obsidian">11</span>
+            </div>
+            <p class="text-[11px] text-slate-300">عرض كافة العروض</p>
           </button>
         </div>
 
-        <div id="packagesGrid" class="grid grid-cols-1 gap-3"></div>
-      </section>
+        <div class="flex items-center justify-between text-[11px] text-slate-300 px-1">
+          <span id="packagesResultsCount">عرض 11 من 11 باقة</span>
+          <span class="text-goldLight font-bold">تبدأ من 10 جيجا بـ 200 ج.م</span>
+        </div>
 
-      <section id="advisorSection" class="luxury-glass rounded-3xl p-5 sm:p-6 border border-goldPrimary/30 space-y-4">
-        <div>
-          <span class="text-xs font-extrabold text-goldPrimary">ترشيح فوري ذكي</span>
-          <h2 class="text-lg sm:text-xl font-black text-white">المساعد الذكي لاختيار الباقة</h2>
-          <p class="text-[11px] text-slate-300 mt-0.5">حدد نمط استخدامك وميزانيتك للحصول على أفضل ترشيح</p>
+        <div id="packagesGrid" class="grid grid-cols-1 gap-3"></div>
+
+        <div class="pt-2">
+          <button type="button" onclick="navigateToPage('page1')" class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-house text-goldPrimary"></i>
+            <span>الرجوع للصفحة الرئيسية</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- الصفحة 3: المساعد الذكي المستقل -->
+    <div id="page3" class="page-view space-y-4">
+      <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold text-goldPrimary">ترشيح فوري ذكي</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">المساعد الذكي لاختيار الباقة</h2>
+          </div>
+          <button type="button" onclick="navigateToPage('page1')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-goldLight flex items-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>الرئيسية</span>
+          </button>
         </div>
 
         <div class="space-y-3 bg-obsidian/65 p-4 rounded-2xl border border-white/10 text-xs">
@@ -324,8 +316,16 @@
             <label class="block font-bold text-goldLight mb-1.5">2. الميزانية الشهرية التقريبية</label>
             <select id="advisorBudgetSelect" onchange="updateAdvisorRecommendation()" class="w-full rounded-xl bg-[#160D2B] border border-white/15 px-3 py-2 text-white outline-none">
               <option value="low">حتى 350 ج.م</option>
-              <option value="medium" selected>من 350 إلى 900 ج.م</option>
-              <option value="high">أكثر من 900 ج.م</option>
+              <option value="medium" selected>من 400 إلى 650 ج.م</option>
+              <option value="high">من 700 ج.م فأعلى</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold text-goldLight mb-1.5">3. أولوية التفضيل</label>
+            <select id="advisorPrioritySelect" onchange="updateAdvisorRecommendation()" class="w-full rounded-xl bg-[#160D2B] border border-white/15 px-3 py-2 text-white outline-none">
+              <option value="value" selected>أفضل قيمة مقابل السعر</option>
+              <option value="data">إنترنت أكبر (جيجات أكثر)</option>
+              <option value="calls">مكالمات ودقائق أكثر</option>
             </select>
           </div>
         </div>
@@ -345,12 +345,12 @@
           </div>
         </div>
 
-        <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button type="button" onclick="goToSubPage(3, 'faqSection')" class="gold-btn py-3 px-4 rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-circle-info"></i>
-            <span>تفاصيل (عرض صفحة 3)</span>
+        <div class="grid grid-cols-2 gap-2.5 pt-2">
+          <button type="button" onclick="navigateToPage('page2')" class="we-btn text-white py-3 px-4 rounded-2xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-sim-card"></i>
+            <span>عرض كل الباقات</span>
           </button>
-          <button type="button" onclick="goToSubPage(1)" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" onclick="navigateToPage('page1')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-house text-goldPrimary"></i>
             <span>الرجوع للرئيسية</span>
           </button>
@@ -358,33 +358,68 @@
       </section>
     </div>
 
-    <!-- الصفحة 3: الأسئلة الشائعة والتفاصيل -->
-    <div id="subPage3" class="subpage-view space-y-5">
-      <section id="faqSection" class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
-        <h2 class="text-lg sm:text-xl font-black text-white">أسئلة شائعة قبل الاشتراك</h2>
+    <!-- الصفحة 4: الأسئلة الشائعة والتواصل -->
+    <div id="page4" class="page-view space-y-4">
+      <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <span class="text-[11px] font-extrabold text-goldPrimary">معلومات ودعم</span>
+            <h2 class="text-lg sm:text-xl font-black text-white">الأسئلة الشائعة والتواصل</h2>
+          </div>
+          <button type="button" onclick="navigateToPage('page1')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-goldLight flex items-center gap-1 cursor-pointer">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span>الرئيسية</span>
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-400/35 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-goldLight mb-0.5">وسيلة الدفع والشحن</div>
+            <div id="faqPaymentText" class="text-slate-200 font-bold">فودافون كاش أو أي محفظة إلكترونية: 01507479666</div>
+          </div>
+          <button type="button" onclick="copyPaymentNumber()" class="px-3 py-2 rounded-xl bg-goldPrimary text-obsidian font-black shrink-0 cursor-pointer">
+            نسخ المحفظة
+          </button>
+        </div>
+
         <div class="space-y-3 text-xs">
           <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
             <p class="font-extrabold text-goldLight mb-1">كيف يتم تفعيل الباقة؟</p>
-            <p class="text-slate-300 leading-relaxed">بعد اختيار الباقة وإرسال بياناتك عبر واتساب يتم تأكيد التفعيل وتحديث موعد التجديد القادم مباشرة.</p>
+            <p class="text-slate-300 leading-relaxed">اختر الباقة واضغط «اطلب الباقة الآن» ليتم تحويلك مباشرة إلى واتساب لتأكيد التفعيل وتحديث موعد التجديد.</p>
           </div>
           <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-            <p class="font-extrabold text-goldLight mb-1">هل يمكن الترقية أو التغيير شهرياً؟</p>
-            <p class="text-slate-300 leading-relaxed">نعم، يمكنك اختيار الفئة المناسبة لكل دورة شهرية حسب تغير استهلاكك للإنترنت أو المكالمات.</p>
+            <p class="font-extrabold text-goldLight mb-1">ما هي مواعيد التفعيل والتجديد؟</p>
+            <p class="text-slate-300 leading-relaxed">يتم التفعيل والمتابعة شهرياً مع توضيح موعد التجديد القادم وتأكيد التفعيل على واتساب.</p>
           </div>
           <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10">
-            <p class="font-extrabold text-goldLight mb-1">كيف أتابع موعد التجديد؟</p>
-            <p class="text-slate-300 leading-relaxed">يتم إرسال تذكير قبل موعد التجديد بيوم واحد لضمان استمرار الخدمة دون انقطاع.</p>
+            <p class="font-extrabold text-goldLight mb-1">هل يمكن تغيير الباقة شهرياً؟</p>
+            <p class="text-slate-300 leading-relaxed">نعم، يمكنك اختيار أي باقة من الـ 11 باقة في بداية كل دورة شهرية حسب احتياجك.</p>
           </div>
         </div>
 
-        <div class="pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button type="button" onclick="goToSubPage(1)" class="gold-btn py-3 px-4 rounded-2xl text-xs sm:text-sm font-black flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-house"></i>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <a id="faqWaBtn" href="https://wa.me/201507479666" target="_blank" rel="noopener noreferrer" class="gold-btn py-3 px-4 rounded-2xl text-xs font-black flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+            <span>تواصل واتساب</span>
+          </a>
+          <button type="button" onclick="navigateToPage('page1')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-house text-goldPrimary"></i>
             <span>الرجوع للرئيسية</span>
           </button>
-          <button type="button" onclick="goToSubPage(2, 'categoriesSection')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-200 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-cubes text-goldPrimary"></i>
-            <span>العودة لصفحة الباقات (2)</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-white/10">
+          <a id="callDirectBtn" href="tel:+201507479666" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-phone text-goldPrimary"></i>
+            <span>اتصال</span>
+          </a>
+          <button type="button" onclick="copyPhoneNumber()" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i class="fa-regular fa-copy text-goldPrimary"></i>
+            <span>نسخ الرقم</span>
+          </button>
+          <button type="button" onclick="shareDigitalCard()" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
+            <i class="fa-solid fa-share-nodes text-goldPrimary"></i>
+            <span>مشاركة</span>
           </button>
         </div>
       </section>
@@ -401,10 +436,10 @@
         </button>
       </div>
       <div id="modalQrContainer" class="flex items-center justify-center py-2"></div>
-      <p id="qrCaptionText" class="text-xs text-slate-600 font-bold">امسح الكود للوصول السريع لصفحة العروض</p>
-      <div id="whatsappBarcodeShowcaseBox" class="pt-3 border-t border-slate-200 text-slate-800 space-y-2">
-        <div class="text-[11px] font-black text-emerald-700">باركود تواصل واتساب (we 😎🇪🇬)</div>
-        <img id="whatsappBarcodeImgPreview" src="assets/wa-qr.jpeg" alt="باركود واتساب we" class="max-h-56 w-auto object-contain mx-auto rounded-2xl border border-emerald-500/30 bg-emerald-500 p-1" onerror="this.style.display='none'" />
+      <p class="text-xs text-slate-600 font-bold">امسح الكود للوصول السريع لصفحة العروض</p>
+      <div class="pt-3 border-t border-slate-200 text-slate-800 space-y-2">
+        <div class="text-[11px] font-black text-emerald-700">باركود تواصل واتساب</div>
+        <img id="whatsappBarcodeImgPreview" src="assets/wa-qr.jpeg" alt="باركود واتساب" class="max-h-52 w-auto object-contain mx-auto rounded-2xl border border-emerald-500/30 bg-emerald-500 p-1" onerror="this.style.display='none'" />
         <a id="whatsappBarcodeDownloadLink" href="assets/wa-qr.jpeg" download="WE_WhatsApp_QR.jpeg" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-emerald-700 hover:underline">
           <i class="fa-solid fa-image"></i>
           <span>تحميل صورة باركود واتساب</span>
@@ -443,7 +478,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
         <div>
           <h3 class="text-lg sm:text-xl font-black text-white">لوحة التحكم</h3>
-          <p class="text-xs text-slate-300">إدارة بيانات الكارت، الباقات، ومتابعة المشتركين والتفعيل الشهري</p>
+          <p class="text-xs text-slate-300">إدارة البيانات، اللوجو، الباقات، ومتابعة المشتركين والتفعيل الشهري</p>
         </div>
         <button type="button" onclick="closeEditModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
@@ -452,7 +487,7 @@
 
       <div class="grid grid-cols-3 gap-2 text-xs font-black">
         <button type="button" id="adminTabBtn-profile" onclick="switchAdminTab('profile')" class="py-2.5 px-3 rounded-xl bg-goldPrimary text-obsidian cursor-pointer">
-          الكارت والرسالة
+          الإعدادات والمزامنة
         </button>
         <button type="button" id="adminTabBtn-packages" onclick="switchAdminTab('packages')" class="py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer">
           إدارة الباقات
@@ -464,18 +499,35 @@
 
       <div id="adminProfilePanel" class="space-y-4">
         <form id="adminProfileForm" onsubmit="saveCardSettings(event)" class="space-y-4 text-xs">
+          <!-- تغيير اللوجو بأي صورة في أي وقت -->
+          <div class="p-3.5 rounded-2xl bg-obsidian/80 border border-goldPrimary/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 w-full sm:w-auto">
+              <img id="adminLogoPreviewImg" src="assets/logo.jpg" alt="معاينة اللوجو" class="w-14 h-14 rounded-full object-cover border border-goldPrimary/50 bg-[#1C0B32] shrink-0" onerror="this.style.opacity='0.35'" />
+              <div class="space-y-1 flex-1">
+                <div class="font-black text-goldLight">تغيير شعار (لوجو) التطبيق في أي وقت</div>
+                <p class="text-[11px] text-slate-300">ارفع أي صورة من جهازك أو ضع رابط صورة مباشر ويُحفظ ويتزامن تلقائياً.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap shrink-0">
+              <button type="button" onclick="triggerLogoFilePicker()" class="px-3 py-2 rounded-xl bg-goldPrimary text-obsidian font-black flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-image"></i>
+                <span>اختيار صورة</span>
+              </button>
+              <button type="button" onclick="resetLogoToDefault()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">
+                افتراضي
+              </button>
+              <input type="file" id="adminLogoFileInput" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden" />
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block font-bold text-slate-300 mb-1">اسم الكارت / العلامة</label>
+              <label class="block font-bold text-slate-300 mb-1">اسم العرض</label>
               <input type="text" id="inputName" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
             </div>
             <div>
-              <label class="block font-bold text-slate-300 mb-1">المسمى الوظيفي</label>
+              <label class="block font-bold text-slate-300 mb-1">الوصف المختصر</label>
               <input type="text" id="inputTitle" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">الفرع / الوصف المختصر</label>
-              <input type="text" id="inputBranch" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
             </div>
             <div>
               <label class="block font-bold text-slate-300 mb-1">رقم التواصل / واتساب (201...)</label>
@@ -490,6 +542,10 @@
               <input type="text" id="inputPaymentNumber" dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
             </div>
             <div>
+              <label class="block font-bold text-slate-300 mb-1">كلمة مرور الأدمن</label>
+              <input type="text" id="inputAdminPassword" dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
+            </div>
+            <div>
               <label class="block font-bold text-slate-300 mb-1">وضع التواجد</label>
               <select id="inputAvailabilityMode" class="w-full rounded-xl bg-[#160D2B] border border-white/15 px-3 py-2 text-white outline-none">
                 <option value="auto">تلقائي حسب ساعات العمل</option>
@@ -498,21 +554,14 @@
               </select>
             </div>
             <div>
-              <label class="block font-bold text-slate-300 mb-1">كلمة مرور الأدمن</label>
-              <input type="text" id="inputAdminPassword" dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">مسار صورة اللوجو الملكي</label>
-              <input type="text" id="inputLogoImage" dir="ltr" placeholder="assets/logo.jpg" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">مسار صورة باركود واتساب</label>
-              <input type="text" id="inputWhatsappQrImage" dir="ltr" placeholder="assets/wa-qr.jpeg" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
-            <div class="sm:col-span-2">
-              <label class="block font-bold text-slate-300 mb-1">رابط Google Apps Script لمزامنة المشتركين</label>
+              <label class="block font-bold text-slate-300 mb-1">رابط Google Apps Script للمزامنة من أي مكان</label>
               <input type="url" id="inputSheetsWebhookUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
             </div>
+          </div>
+
+          <div>
+            <label class="block font-bold text-slate-300 mb-1">رابط أو مسار صورة اللوجو (اختياري)</label>
+            <input type="text" id="inputLogoImage" oninput="updateAdminLogoPreviewFromInput()" dir="ltr" placeholder="assets/logo.jpg أو https://..." class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
@@ -532,19 +581,14 @@
           </div>
 
           <div>
-            <label class="block font-bold text-slate-300 mb-1">نبذة الكارت</label>
+            <label class="block font-bold text-slate-300 mb-1">النبذة التعريفية</label>
             <textarea id="inputBio" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none"></textarea>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <div class="flex flex-wrap gap-2">
-              <button type="submit" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-black cursor-pointer">
-                حفظ التعديلات
-              </button>
-              <button type="button" onclick="exportPublishableHtml()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">
-                نسخ HTML للنشر
-              </button>
-            </div>
+            <button type="submit" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-black cursor-pointer">
+              حفظ ومزامنة الكل
+            </button>
             <button type="button" onclick="resetDefaultSettings()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold cursor-pointer">
               استعادة الافتراضي
             </button>
@@ -554,13 +598,13 @@
 
       <div id="adminPackagesPanel" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="text-xs text-slate-300">تعديل أو إضافة أو حذف الباقات الشهرية</p>
+          <p class="text-xs text-slate-300">تعديل أو إضافة أو حذف الباقات الشهرية (تُزامن تلقائياً)</p>
           <div class="flex gap-2">
             <button type="button" onclick="addNewPackageRow()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer">
               + إضافة باقة
             </button>
             <button type="button" onclick="savePackagesFromAdmin()" class="gold-btn px-4 py-1.5 rounded-xl text-xs font-black cursor-pointer">
-              حفظ الباقات
+              حفظ ومزامنة الباقات
             </button>
           </div>
         </div>
@@ -568,18 +612,17 @@
       </div>
 
       <div id="adminSubscribersPanel" class="hidden space-y-4 text-right">
-        <!-- شريط حالة المزامنة الأونلاين -->
         <div class="p-3 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
           <div class="flex items-center gap-2">
             <span id="onlineSyncStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
             <span id="onlineSyncStatusText" class="font-bold text-slate-200">المزامنة الأونلاين: بانتظار رابط Google Sheets</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="fetchSubscribersFromGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">
-              تحديث من الشيت الآن
+            <button type="button" onclick="fetchAllFromGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">
+              سحب الكل من الشيت
             </button>
-            <button type="button" onclick="syncSubscribersToGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold cursor-pointer">
-              رفع للشيت الآن
+            <button type="button" onclick="syncAllToGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold cursor-pointer">
+              رفع الكل للشيت
             </button>
           </div>
         </div>
@@ -589,7 +632,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
           <div>
             <h4 class="text-sm sm:text-base font-black text-white">متابعة المشتركين والتذكير والتفعيل</h4>
-            <p class="text-[11px] text-slate-300">تحديد مستحقي التجديد وتأكيد تفعيل الباقات الشهرية</p>
+            <p id="subscribersFilterCountText" class="text-[11px] text-slate-300">تحديد مستحقي التجديد وتأكيد تفعيل الباقات الشهرية</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="flex items-center gap-1.5 text-[11px] font-bold text-amber-200 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl cursor-pointer select-none">
@@ -607,12 +650,42 @@
           </div>
         </div>
 
+        <!-- مربع البحث السريع + فرز حسب الأقرب للتجديد + مسح الفلاتر -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-obsidian/80 p-2.5 rounded-2xl border border-white/10 text-xs">
+          <div class="sm:col-span-2 flex items-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-goldPrimary pr-1"></i>
+            <input
+              type="text"
+              id="subscriberSearchInput"
+              oninput="renderSubscribersList()"
+              placeholder="بحث سريع بالاسم أو الرقم أو الباقة..."
+              class="w-full bg-transparent text-white placeholder:text-slate-400 outline-none text-xs"
+            />
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="subscriberSortSelect" onchange="renderSubscribersList()" class="w-full rounded-xl bg-[#160D2B] border border-white/15 px-2.5 py-1.5 text-white text-[11px] outline-none">
+              <option value="due-asc">الأقرب للتجديد أولاً</option>
+              <option value="due-desc">الأبعد للتجديد أولاً</option>
+              <option value="activated-desc">الأحدث تفعيل</option>
+              <option value="name-asc">الاسم (أ - ي)</option>
+            </select>
+            <button
+              type="button"
+              onclick="resetSubscriberFilters()"
+              class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] text-slate-200 font-bold shrink-0 cursor-pointer"
+              title="مسح البحث والفلاتر"
+            >
+              مسح
+            </button>
+          </div>
+        </div>
+
         <div id="subscribersFollowupSummaryBar" class="grid grid-cols-3 gap-2 text-center text-xs"></div>
 
         <form onsubmit="addSubscriberItem(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 bg-obsidian/80 p-3 rounded-2xl border border-white/10 text-xs">
           <input type="text" id="subNameInput" required placeholder="اسم المشترك" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-white outline-none" />
           <input type="tel" id="subPhoneInput" required dir="ltr" placeholder="رقم المشترك (201...)" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-white text-right font-mono outline-none" />
-          <input type="text" id="subPackageInput" required placeholder="الباقة (مثال: WE Gold 600)" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-white outline-none" />
+          <input type="text" id="subPackageInput" required placeholder="الباقة (مثال: باقة 640 جنيه)" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-white outline-none" />
           <div class="flex gap-2">
             <input type="date" id="subRenewalDateInput" required class="w-full rounded-xl bg-[#160D2B] border border-white/10 px-2 py-2 text-white text-[11px] outline-none" />
             <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shrink-0 cursor-pointer">
@@ -640,9 +713,6 @@
   </div>
 
   <script>
-    // =========================================================================
-    // [الكون / الثوابت الأساسية للتطبيق] — عدّل هنا عند التعديل المباشر من الكود
-    // =========================================================================
     const STORAGE_KEYS = {
       profile: 'we_luxury_card_profile',
       packages: 'we_luxury_card_packages',
@@ -650,8 +720,8 @@
     };
 
     const ASSETS_CONFIG = {
-      logoImage: 'assets/logo.jpg',       // ضع الصورة في مجلد assets/logo.jpg داخل مستودع GitHub
-      whatsappQrImage: 'assets/wa-qr.jpeg' // ضع باركود واتساب (we 😎🇪🇬) في مجلد assets/wa-qr.jpeg
+      logoImage: 'assets/logo.jpg',
+      whatsappQrImage: 'assets/wa-qr.jpeg'
     };
 
     const REMINDER_TEMPLATES = {
@@ -659,40 +729,37 @@
     };
 
     const CONFIG_DATA = {
-      // كلمة مرور دخول الأدمن (0150)
       adminPassword: '0150',
-
-      // بيانات الكارت والتواصل والدفع والمزامنة الأونلاين
       profile: {
         name: 'عروض وي مع المهندس',
-        title: 'مستشار باقات الموبايل والإنترنت المنزلي',
-        branch: 'المبيعات والمتابعة المباشرة • WE Egypt',
-        phone: '201550000000',
-        whatsapp: '201550000000',
-        paymentMethod: 'فودافون كاش / إنستاباي',
-        paymentNumber: '',
+        title: 'تفعيل باقات الموبايل الشهرية ومتابعة التجديد',
+        phone: '201507479666',
+        whatsapp: '201507479666',
+        paymentMethod: 'فودافون كاش أو أي محفظة إلكترونية',
+        paymentNumber: '01507479666',
         logoImage: ASSETS_CONFIG.logoImage,
         whatsappQrImage: ASSETS_CONFIG.whatsappQrImage,
-        sheetsWebhookUrl: '', // ضع هنا رابط Google Apps Script Web App لتفعيل المزامنة أونلاين من أي جهاز
+        sheetsWebhookUrl: 'https://script.google.com/macros/s/AKfycbxZ_KtE3dPm995-KaerXLIc5xQ6Y3Yj9OHB_lAim_AW3IL3utvn_O4hHyYKfAcIfEZv6g/exec',
         reminderTemplate: REMINDER_TEMPLATES.default,
-        availabilityMode: 'auto', // 'auto' | 'online' | 'offline'
+        availabilityMode: 'auto',
         startHour: 9,
         endHour: 23,
-        bio: 'تفعيل فوري لباقات الموبايل الشهرية، متابعة مواعيد التجديد، وترشيح أنسب باقة حسب استهلاكك للإنترنت والدقائق بأفضل قيمة.'
+        bio: 'اختر الباقة المناسبة لاستخدامك وابدأ التفعيل المباشر عبر واتساب.'
       },
-
-      // باقات WE Gold وتظبيط الشهرية (tier: 'starter' | 'mid' | 'royal')
       packages: [
-        { id: 'pkg-tazbeet-58', tier: 'starter', name: 'تظبيط 58', price: 58, quota: '2250 ميجابايت', minutes: '400 دقيقة', badge: 'تظبيط شهري', highlight: false },
-        { id: 'pkg-tazbeet-105', tier: 'starter', name: 'تظبيط 105', price: 105, quota: '5250 ميجابايت', minutes: '500 دقيقة', badge: 'تظبيط شهري', highlight: false },
-        { id: 'pkg-gold-300', tier: 'mid', name: 'WE Gold 300', price: 300, quota: '15 جيجا', minutes: '1,200 دقيقة أو رسالة + خط عائلة', badge: 'WE Gold', highlight: false },
-        { id: 'pkg-gold-600', tier: 'mid', name: 'WE Gold 600', price: 600, quota: '30 جيجا', minutes: '3,700 دقيقة/رسالة + خطي عائلة + 25 د دولي', badge: 'الأكثر طلباً', highlight: true },
-        { id: 'pkg-gold-890', tier: 'mid', name: 'WE Gold 890', price: 890, quota: '60 جيجا', minutes: '6,000 دقيقة/رسالة + 3 خطوط عائلة + 35 د دولي', badge: 'WE Gold عائلي', highlight: false },
-        { id: 'pkg-gold-1200', tier: 'royal', name: 'WE Gold 1200', price: 1200, quota: '90 جيجا', minutes: '8,000 دقيقة/رسالة + 4 خطوط عائلة + 45 د دولي', badge: 'أداء ملكي', highlight: true },
-        { id: 'pkg-gold-1500', tier: 'royal', name: 'WE Gold 1500', price: 1500, quota: '110 جيجا', minutes: '9,000 دقيقة/رسالة + 5 خطوط عائلة + 60 د دولي', badge: 'WE Gold بريميوم', highlight: false }
+        { id: 'pkg-200', tier: 'starter', name: 'باقة 200 جنيه', price: 200, quota: '10 جيجا', minutes: '1000 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-260', tier: 'starter', name: 'باقة 260 جنيه', price: 260, quota: '15 جيجا', minutes: '1150 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-315', tier: 'starter', name: 'باقة 315 جنيه', price: 315, quota: '20 جيجا', minutes: '1250 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-400', tier: 'mid', name: 'باقة 400 جنيه', price: 400, quota: '30 جيجا', minutes: '1400 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-490', tier: 'mid', name: 'باقة 490 جنيه', price: 490, quota: '35 جيجا', minutes: '1500 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-570', tier: 'mid', name: 'باقة 570 جنيه', price: 570, quota: '45 جيجا', minutes: '1550 دقيقة', badge: 'الأكثر طلباً', highlight: true },
+        { id: 'pkg-640', tier: 'mid', name: 'باقة 640 جنيه', price: 640, quota: '50 جيجا', minutes: '1600 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-710', tier: 'royal', name: 'باقة 710 جنيه', price: 710, quota: '60 جيجا', minutes: '1750 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-790', tier: 'royal', name: 'باقة 790 جنيه', price: 790, quota: '70 جيجا', minutes: '1800 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-880', tier: 'royal', name: 'باقة 880 جنيه', price: 880, quota: '80 جيجا', minutes: '1950 دقيقة', badge: 'باقة شهرية', highlight: false },
+        { id: 'pkg-980', tier: 'royal', name: 'باقة 980 جنيه', price: 980, quota: '90 جيجا', minutes: '1950 دقيقة', badge: 'الباقة العليا', highlight: true }
       ]
     };
-    // =========================================================================
 
     let defaultProfile = { ...CONFIG_DATA.profile, adminPassword: CONFIG_DATA.adminPassword };
     const defaultPackagesData = JSON.parse(JSON.stringify(CONFIG_DATA.packages));
@@ -706,6 +773,13 @@
     let logoLongPressTimer = null;
     let logoLongPressTriggered = false;
     let appInitialized = false;
+
+    function navigateToPage(pageId) {
+      document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active-page'));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add('active-page');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function setOnlineSyncIndicator(state, message) {
       const dot = document.getElementById('onlineSyncStatusDot');
@@ -735,6 +809,61 @@
         badgeEl.classList.remove('hidden');
         badgeEl.classList.add('flex');
       }
+    }
+
+    function triggerLogoFilePicker() {
+      const input = document.getElementById('adminLogoFileInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }
+
+    function resetLogoToDefault() {
+      const logoInput = document.getElementById('inputLogoImage');
+      if (logoInput) logoInput.value = ASSETS_CONFIG.logoImage;
+      updateAdminLogoPreviewFromInput();
+      showToast('تم ضبط اللوجو على الافتراضي (احفظ لتطبيق المزامنة)');
+    }
+
+    function updateAdminLogoPreviewFromInput() {
+      const val = (document.getElementById('inputLogoImage')?.value || '').trim();
+      const preview = document.getElementById('adminLogoPreviewImg');
+      if (preview) {
+        preview.src = val || ASSETS_CONFIG.logoImage;
+        preview.style.opacity = '1';
+      }
+    }
+
+    function handleLogoFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('يرجى اختيار ملف صورة صالح');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSize = 240;
+          const ratio = Math.min(maxSize / img.width, maxSize / img.height, 1);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * ratio));
+          canvas.height = Math.max(1, Math.round(img.height * ratio));
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          const logoInput = document.getElementById('inputLogoImage');
+          if (logoInput) logoInput.value = dataUrl;
+          updateAdminLogoPreviewFromInput();
+          showToast('تم تجهيز صورة اللوجو — اضغط حفظ ومزامنة الكل');
+        };
+        img.src = String(reader.result || '');
+      };
+      reader.readAsDataURL(file);
     }
 
     function handleSingleLogoClick() {
@@ -768,38 +897,6 @@
       clearTimeout(logoLongPressTimer);
     }
 
-    function goToSubPage(pageNum, scrollToId = '') {
-      const p1 = document.getElementById('subPage1');
-      const p2 = document.getElementById('subPage2');
-      const p3 = document.getElementById('subPage3');
-      [p1, p2, p3].forEach(p => p && p.classList.remove('active-subpage'));
-
-      if (pageNum === 1 && p1) p1.classList.add('active-subpage');
-      if (pageNum === 2 && p2) p2.classList.add('active-subpage');
-      if (pageNum === 3 && p3) p3.classList.add('active-subpage');
-
-      if (scrollToId) {
-        const target = document.getElementById(scrollToId);
-        if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          return;
-        }
-      }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function showPage2AndPage3Together() {
-      const p1 = document.getElementById('subPage1');
-      const p2 = document.getElementById('subPage2');
-      const p3 = document.getElementById('subPage3');
-
-      if (p1) p1.classList.remove('active-subpage');
-      if (p2) p2.classList.add('active-subpage');
-      if (p3) p3.classList.add('active-subpage');
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     function loadProfileFromStorage() {
       try {
         const savedProfile = localStorage.getItem(STORAGE_KEYS.profile);
@@ -822,7 +919,6 @@
     function applyProfileToUI() {
       document.getElementById('profileName').textContent = currentProfile.name;
       document.getElementById('profileTitle').textContent = currentProfile.title;
-      document.getElementById('profileBranch').textContent = currentProfile.branch;
       document.getElementById('profileBio').textContent = currentProfile.bio;
 
       const imgEl = document.getElementById('avatarCustomImg');
@@ -849,14 +945,14 @@
       if (qrDl) qrDl.href = activeQr;
 
       const cleanPhone = normalizeWaPhone(currentProfile.whatsapp || currentProfile.phone);
-      document.getElementById('displayPhoneText').textContent = cleanPhone || currentProfile.phone;
       document.getElementById('callDirectBtn').href = `tel:+${cleanPhone}`;
       document.getElementById('whatsappDirectBtn').href = `https://wa.me/${cleanPhone}`;
+      document.getElementById('faqWaBtn').href = `https://wa.me/${cleanPhone}`;
 
       const payText = currentProfile.paymentNumber
-        ? `${currentProfile.paymentMethod} (${currentProfile.paymentNumber})`
-        : (currentProfile.paymentMethod || 'فودافون كاش / إنستاباي');
-      document.getElementById('displayPaymentText').textContent = payText;
+        ? `${currentProfile.paymentMethod || 'محفظة إلكترونية'}: ${currentProfile.paymentNumber}`
+        : (currentProfile.paymentMethod || 'فودافون كاش أو أي محفظة إلكترونية');
+      document.getElementById('faqPaymentText').textContent = payText;
 
       if ((currentProfile.sheetsWebhookUrl || '').trim()) {
         setOnlineSyncIndicator('synced', 'المزامنة الأونلاين متصلة بـ Google Sheets');
@@ -885,16 +981,7 @@
       if (dot && label) {
         dot.className = `w-2.5 h-2.5 rounded-full ${isOnline ? 'bg-emerald-400' : 'bg-amber-400'}`;
         label.className = `font-extrabold ${isOnline ? 'text-emerald-300' : 'text-amber-300'}`;
-        label.textContent = isOnline ? 'متاح للرد الفوري الآن' : 'خارج ساعات الذروة — اترك رسالتك على واتساب';
-      }
-
-      const cycleEl = document.getElementById('nextActivationCycleLabel');
-      if (cycleEl) {
-        const day = now.getDate();
-        const nextDate = day < 16
-          ? new Date(now.getFullYear(), now.getMonth(), 16)
-          : new Date(now.getFullYear(), now.getMonth() + 1, 1);
-        cycleEl.textContent = `دورة التفعيل القادمة: ${nextDate.toISOString().slice(0, 10)}`;
+        label.textContent = isOnline ? 'متاح للرد الفوري الآن' : 'خارج ساعات الذروة — واتساب متاح';
       }
     }
 
@@ -905,10 +992,23 @@
         mid: packagesData.filter(p => p.tier === 'mid').length,
         royal: packagesData.filter(p => p.tier === 'royal').length
       };
+      document.getElementById('homePkgCount').textContent = counts.all;
       document.getElementById('count-all').textContent = counts.all;
       document.getElementById('count-starter').textContent = counts.starter;
       document.getElementById('count-mid').textContent = counts.mid;
       document.getElementById('count-royal').textContent = counts.royal;
+    }
+
+    function extractQuotaNumber(quotaStr) {
+      const match = String(quotaStr || '').match(/(\d+(?:\.\d+)?)/);
+      return match ? Number(match[1]) : 0;
+    }
+
+    function formatGbCost(price, quotaStr) {
+      const gb = extractQuotaNumber(quotaStr);
+      const p = Number(price) || 0;
+      if (!gb || !p) return '';
+      return `~${(p / gb).toFixed(1)} ج.م / جيجا`;
     }
 
     function filterCategory(cat) {
@@ -935,45 +1035,57 @@
 
       if (sortBy === 'price-asc') list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
       if (sortBy === 'price-desc') list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
+      if (sortBy === 'quota-desc') list = [...list].sort((a, b) => extractQuotaNumber(b.quota) - extractQuotaNumber(a.quota));
       return list;
     }
 
     function renderPackages() {
       const grid = document.getElementById('packagesGrid');
+      const countEl = document.getElementById('packagesResultsCount');
       if (!grid) return;
 
       const list = getFilteredSortedPackages();
+      if (countEl) countEl.textContent = `عرض ${list.length} من ${packagesData.length} باقة`;
+
       if (list.length === 0) {
         grid.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.03] rounded-2xl border border-white/10">لا توجد باقات مطابقة للبحث الحالي.</div>`;
         return;
       }
 
-      grid.innerHTML = list.map(pkg => `
-        <div class="p-4 rounded-2xl bg-obsidian/75 flex flex-col justify-between gap-3 ${pkg.highlight ? 'border border-goldPrimary/70 shadow-goldGlow' : 'border border-white/10'}">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${pkg.highlight ? 'bg-goldPrimary text-obsidian' : 'bg-white/10 text-goldLight'}">${escapeHtmlAttr(pkg.badge || 'باقة شهرية')}</span>
-              <span class="text-base font-black text-white">${Number(pkg.price)} <span class="text-xs text-goldLight">ج.م</span></span>
+      grid.innerHTML = list.map(pkg => {
+        const gbCost = formatGbCost(pkg.price, pkg.quota);
+        return `
+          <div class="p-4 rounded-2xl bg-obsidian/75 flex flex-col justify-between gap-3 ${pkg.highlight ? 'border border-goldPrimary/70 shadow-goldGlow' : 'border border-white/10'}">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${pkg.highlight ? 'bg-goldPrimary text-obsidian' : 'bg-white/10 text-goldLight'}">${escapeHtmlAttr(pkg.badge || 'باقة شهرية')}</span>
+                <span class="text-base font-black text-white">${Number(pkg.price)} <span class="text-xs text-goldLight">ج.م</span></span>
+              </div>
+              <h3 class="text-base font-black text-white mb-1.5">${escapeHtmlAttr(pkg.name)}</h3>
+              <div class="space-y-1 text-xs text-slate-300">
+                <div><i class="fa-solid fa-wifi text-goldPrimary ml-1.5"></i>الإنترنت: <strong class="text-white">${escapeHtmlAttr(pkg.quota)}</strong>${gbCost ? ` <span class="text-[11px] text-goldLight">(${gbCost})</span>` : ''}</div>
+                <div><i class="fa-solid fa-phone-volume text-goldPrimary ml-1.5"></i>الدقائق: <strong class="text-white">${escapeHtmlAttr(pkg.minutes)}</strong></div>
+              </div>
             </div>
-            <h3 class="text-base font-black text-white mb-1.5">${escapeHtmlAttr(pkg.name)}</h3>
-            <div class="space-y-1 text-xs text-slate-300">
-              <div><i class="fa-solid fa-wifi text-goldPrimary ml-1.5"></i>الإنترنت: <strong class="text-white">${escapeHtmlAttr(pkg.quota)}</strong></div>
-              <div><i class="fa-solid fa-phone-volume text-goldPrimary ml-1.5"></i>الدقائق والمزايا: <strong class="text-white">${escapeHtmlAttr(pkg.minutes)}</strong></div>
-            </div>
+            <button type="button" onclick="orderPackageOnWhatsapp('${pkg.id}')" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+              <span>اطلب الباقة الآن</span>
+            </button>
           </div>
-          <button type="button" onclick="orderPackageOnWhatsapp('${pkg.id}')" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fa-brands fa-whatsapp text-sm"></i>
-            <span>اطلب الباقة الآن</span>
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function orderPackageOnWhatsapp(pkgId) {
       const pkg = packagesData.find(p => p.id === pkgId);
       if (!pkg) return;
       const cleanPhone = normalizeWaPhone(currentProfile.whatsapp || currentProfile.phone);
-      const text = `مرحباً ${currentProfile.name}، أرغب في الاشتراك وتفعيل (${pkg.name}) بسعر (${pkg.price} ج.م) — ${pkg.quota} و${pkg.minutes}.`;
+      const targetLine = (document.getElementById('orderTargetLineInput')?.value || '').trim();
+      const lines = [
+        `مرحباً ${currentProfile.name}، أرغب في الاشتراك وتفعيل (${pkg.name}) بسعر (${pkg.price} ج.م) — ${pkg.quota} و${pkg.minutes}.`
+      ];
+      if (targetLine) lines.push(`رقم التفعيل: ${targetLine}`);
+      const text = lines.join('\n');
       copyTextSafe(text, 'تم نسخ نص الطلب وجاري فتح واتساب', true);
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     }
@@ -1007,20 +1119,26 @@
     function updateAdvisorRecommendation() {
       const usage = document.getElementById('advisorUsageSelect')?.value || 'social';
       const budget = document.getElementById('advisorBudgetSelect')?.value || 'medium';
+      const priority = document.getElementById('advisorPrioritySelect')?.value || 'value';
 
-      let chosen = packagesData[3] || packagesData[0];
+      let chosen = packagesData.find(p => p.id === 'pkg-570') || packagesData[0];
       if (budget === 'low' || usage === 'chat') {
-        chosen = packagesData.find(p => p.tier === 'starter') || chosen;
+        chosen = packagesData.find(p => p.id === 'pkg-315') || packagesData.find(p => p.tier === 'starter') || chosen;
       } else if (budget === 'high' || usage === 'heavy') {
-        chosen = packagesData.find(p => p.tier === 'royal') || chosen;
+        chosen = priority === 'calls'
+          ? (packagesData.find(p => p.id === 'pkg-880') || packagesData.find(p => p.tier === 'royal') || chosen)
+          : (packagesData.find(p => p.id === 'pkg-980') || packagesData.find(p => p.tier === 'royal') || chosen);
       } else {
-        chosen = packagesData.find(p => p.id === 'pkg-gold-600') || packagesData.find(p => p.tier === 'mid') || chosen;
+        chosen = priority === 'data'
+          ? (packagesData.find(p => p.id === 'pkg-640') || packagesData.find(p => p.tier === 'mid') || chosen)
+          : (packagesData.find(p => p.id === 'pkg-570') || packagesData.find(p => p.tier === 'mid') || chosen);
       }
 
       if (!chosen) return;
+      const priorityLabel = priority === 'data' ? 'أولوية الإنترنت' : priority === 'calls' ? 'أولوية الدقائق' : 'توازن السعر والمزايا';
       document.getElementById('advisorPkgName').textContent = chosen.name;
       document.getElementById('advisorPkgSpecs').textContent = `${chosen.quota} • ${chosen.minutes}`;
-      document.getElementById('advisorPkgReason').textContent = `مناسبة لاختيارك (${budget === 'low' ? 'توفير يومي' : budget === 'high' ? 'سعة كبيرة ومزايا كاملة' : 'توازن WE Gold'}) مع تفعيل سريع.`;
+      document.getElementById('advisorPkgReason').textContent = `مناسبة لاختيارك (${priorityLabel}) وسهلة التفعيل والمتابعة.`;
       document.getElementById('advisorPkgPrice').textContent = `${Number(chosen.price)} ج.م`;
 
       const orderBtn = document.getElementById('advisorOrderBtn');
@@ -1034,12 +1152,17 @@
       copyTextSafe(cleanPhone, 'تم نسخ رقم التواصل');
     }
 
+    function copyPaymentNumber() {
+      const payNum = (currentProfile.paymentNumber || currentProfile.phone || '').trim();
+      copyTextSafe(payNum, 'تم نسخ رقم المحفظة');
+    }
+
     function shareDigitalCard() {
       const url = window.location.href;
       if (navigator.share) {
-        navigator.share({ title: currentProfile.name, text: currentProfile.bio, url }).catch(() => copyTextSafe(url, 'تم نسخ رابط الكارت'));
+        navigator.share({ title: currentProfile.name, text: currentProfile.bio, url }).catch(() => copyTextSafe(url, 'تم نسخ الرابط'));
       } else {
-        copyTextSafe(url, 'تم نسخ رابط الكارت');
+        copyTextSafe(url, 'تم نسخ الرابط');
       }
     }
 
@@ -1100,19 +1223,18 @@
 
       document.getElementById('inputName').value = currentProfile.name;
       document.getElementById('inputTitle').value = currentProfile.title;
-      document.getElementById('inputBranch').value = currentProfile.branch;
       document.getElementById('inputPhone').value = currentProfile.phone;
       document.getElementById('inputPaymentMethod').value = currentProfile.paymentMethod;
       document.getElementById('inputPaymentNumber').value = currentProfile.paymentNumber || '';
-      document.getElementById('inputLogoImage').value = currentProfile.logoImage || ASSETS_CONFIG.logoImage;
-      document.getElementById('inputWhatsappQrImage').value = currentProfile.whatsappQrImage || ASSETS_CONFIG.whatsappQrImage;
       document.getElementById('inputSheetsWebhookUrl').value = currentProfile.sheetsWebhookUrl || '';
+      document.getElementById('inputLogoImage').value = currentProfile.logoImage || ASSETS_CONFIG.logoImage;
       document.getElementById('inputAvailabilityMode').value = currentProfile.availabilityMode || 'auto';
       document.getElementById('inputStartHour').value = currentProfile.startHour ?? 9;
       document.getElementById('inputEndHour').value = currentProfile.endHour ?? 23;
       document.getElementById('inputAdminPassword').value = currentProfile.adminPassword || CONFIG_DATA.adminPassword;
       document.getElementById('inputReminderTemplate').value = currentProfile.reminderTemplate || REMINDER_TEMPLATES.default;
       document.getElementById('inputBio').value = currentProfile.bio;
+      updateAdminLogoPreviewFromInput();
 
       renderAdminPackagesEditor();
       renderSubscribersList();
@@ -1171,14 +1293,12 @@
         ...currentProfile,
         name: document.getElementById('inputName').value.trim() || defaultProfile.name,
         title: document.getElementById('inputTitle').value.trim() || defaultProfile.title,
-        branch: document.getElementById('inputBranch').value.trim(),
         phone: cleanedPhone,
         whatsapp: cleanedPhone,
         paymentMethod: document.getElementById('inputPaymentMethod').value.trim(),
         paymentNumber: document.getElementById('inputPaymentNumber').value.trim(),
-        logoImage: document.getElementById('inputLogoImage').value.trim(),
-        whatsappQrImage: document.getElementById('inputWhatsappQrImage').value.trim() || ASSETS_CONFIG.whatsappQrImage,
         sheetsWebhookUrl: document.getElementById('inputSheetsWebhookUrl').value.trim(),
+        logoImage: (document.getElementById('inputLogoImage')?.value || ASSETS_CONFIG.logoImage).trim(),
         availabilityMode: document.getElementById('inputAvailabilityMode').value,
         startHour: Number(document.getElementById('inputStartHour').value ?? 9),
         endHour: Number(document.getElementById('inputEndHour').value ?? 23),
@@ -1193,11 +1313,12 @@
 
       applyProfileToUI();
       renderPackages();
+      updateAdvisorRecommendation();
       if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        fetchSubscribersFromGoogleSheets(false);
+        syncAllToGoogleSheets(true);
       }
       closeEditModal();
-      showToast('تم حفظ إعدادات الكارت والرسالة بنجاح');
+      showToast('تم حفظ الإعدادات وتحديث اللوجو');
     }
 
     function resetDefaultSettings() {
@@ -1211,8 +1332,12 @@
       applyProfileToUI();
       updatePackageCounters();
       renderPackages();
+      updateAdvisorRecommendation();
+      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
+        syncAllToGoogleSheets(false);
+      }
       closeEditModal();
-      showToast('تمت استعادة البيانات الافتراضية بالكامل');
+      showToast('تمت استعادة البيانات الافتراضية');
     }
 
     function renderAdminPackagesEditor() {
@@ -1309,31 +1434,12 @@
       } catch (err) {}
       updatePackageCounters();
       renderPackages();
-      showToast('تم حفظ وتحديث جميع الباقات');
-    }
-
-    function exportPublishableHtml() {
-      collectAdminPackagesFromInputs();
-      const clone = document.documentElement.cloneNode(true);
-      const safeProfile = JSON.stringify(currentProfile).replace(/</g, '\\u003c');
-      const safePackages = JSON.stringify(packagesData).replace(/</g, '\\u003c');
-      const safeSubscribers = JSON.stringify(subscribersData).replace(/</g, '\\u003c');
-
-      const inlineSeedScript = clone.querySelector('#__SEEDED_DATA__') || clone.ownerDocument.createElement('script');
-      inlineSeedScript.id = '__SEEDED_DATA__';
-      inlineSeedScript.textContent = `
-        window.__SEEDED_PROFILE__ = ${safeProfile};
-        window.__SEEDED_PACKAGES__ = ${safePackages};
-        window.__SEEDED_SUBSCRIBERS__ = ${safeSubscribers};
-      `;
-
-      const head = clone.querySelector('head');
-      if (head && !head.querySelector('#__SEEDED_DATA__')) {
-        head.appendChild(inlineSeedScript);
+      updateAdvisorRecommendation();
+      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
+        syncAllToGoogleSheets(true);
+      } else {
+        showToast('تم حفظ وتحديث جميع الباقات');
       }
-
-      const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
-      copyTextSafe(fullHtml, 'تم نسخ كود HTML النهائي بالبيانات المحدثة للنشر');
     }
 
     function getTodayDateStrCairo() {
@@ -1344,11 +1450,28 @@
       }
     }
 
+    function normalizeDateStr(val) {
+      if (!val) return '';
+      if (val instanceof Date && !isNaN(val.getTime())) {
+        try {
+          return val.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
+        } catch (e) {
+          return val.toISOString().slice(0, 10);
+        }
+      }
+      const str = String(val).trim();
+      const match = str.match(/(\d{4}-\d{2}-\d{2})/);
+      return match ? match[1] : str.slice(0, 10);
+    }
+
     function getNextCycleDateFrom(baseDateStr) {
-      const current = baseDateStr ? new Date(baseDateStr + 'T12:00:00') : new Date();
-      const safeDate = isNaN(current.getTime()) ? new Date() : current;
-      safeDate.setDate(safeDate.getDate() + 30);
-      return safeDate.toISOString().slice(0, 10);
+      const cleanBase = normalizeDateStr(baseDateStr);
+      const parts = cleanBase.split('-').map(Number);
+      const baseDate = (parts.length === 3 && !parts.some(isNaN))
+        ? new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0))
+        : new Date();
+      baseDate.setUTCDate(baseDate.getUTCDate() + 30);
+      return baseDate.toISOString().slice(0, 10);
     }
 
     function buildActivationConfirmationMessage(sub) {
@@ -1392,8 +1515,6 @@
         const saved = localStorage.getItem(STORAGE_KEYS.subscribers);
         if (saved) {
           subscribersData = JSON.parse(saved);
-        } else if (Array.isArray(window.__SEEDED_SUBSCRIBERS__)) {
-          subscribersData = window.__SEEDED_SUBSCRIBERS__;
         } else {
           subscribersData = [];
         }
@@ -1402,7 +1523,7 @@
       }
       renderSubscribersList();
       if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        fetchSubscribersFromGoogleSheets(false);
+        fetchAllFromGoogleSheets(false);
       }
     }
 
@@ -1412,74 +1533,124 @@
       } catch (e) {}
 
       if (autoSync && (currentProfile.sheetsWebhookUrl || '').trim()) {
-        syncSubscribersToGoogleSheets(false);
+        syncAllToGoogleSheets(false);
       }
     }
 
-    function fetchSubscribersFromGoogleSheets(notifyUser = true) {
+    function fetchAllFromGoogleSheets(notifyUser = true) {
       const url = (currentProfile.sheetsWebhookUrl || '').trim();
       if (!url) {
+        setOnlineSyncIndicator('idle', 'أضف رابط Google Apps Script أولاً');
         if (notifyUser) showToast('أضف رابط Google Apps Script أولاً');
         return;
       }
 
-      setOnlineSyncIndicator('syncing', 'جاري سحب المشتركين أونلاين من Google Sheets...');
-      fetch(url, { method: 'GET' })
-        .then(res => res.json())
-        .then(data => {
-          if (data && data.ok && Array.isArray(data.subscribers)) {
-            subscribersData = data.subscribers.map((item, idx) => ({
-              id: String(item.id || ('sub-' + Date.now() + '-' + idx)),
-              name: String(item.name || '').trim(),
-              phone: String(item.phone || '').replace(/[^0-9]/g, ''),
-              pkg: String(item.pkg || '').trim(),
-              renewalDate: String(item.renewalDate || '').trim().slice(0, 10),
-              lastActivatedAt: String(item.lastActivatedAt || '').trim().slice(0, 10),
-              activationStatus: String(item.activationStatus || '').trim()
-            })).filter(s => s.name && s.phone);
+      const fetchUrl = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
+      setOnlineSyncIndicator('syncing', 'جاري السحب والمزامنة من Google Sheets...');
 
-            try {
-              localStorage.setItem(STORAGE_KEYS.subscribers, JSON.stringify(subscribersData));
-            } catch (e) {}
-
-            renderSubscribersList();
-            refreshAdminDueAlertBanner();
-            setOnlineSyncIndicator('synced', `تمت المزامنة (${subscribersData.length} مشترك)`);
-            if (notifyUser) showToast(`تم تحديث ${subscribersData.length} مشترك من Google Sheets`);
-          } else {
-            setOnlineSyncIndicator('error', 'تعذر قراءة بيانات الشيت — تحقق من صلاحية النشر');
-            if (notifyUser) showToast('تعذر قراءة بيانات الشيت');
+      fetch(fetchUrl, { method: 'GET', redirect: 'follow' })
+        .then(async (res) => {
+          const rawText = await res.text();
+          if (!res.ok) {
+            throw new Error(`استجابة HTTP ${res.status}`);
           }
+
+          let data;
+          try {
+            data = JSON.parse(rawText);
+          } catch (e) {
+            const snippet = rawText.replace(/\s+/g, ' ').trim().slice(0, 70);
+            throw new Error(`الرد ليس JSON (${snippet || 'فارغ — تحقق من صلاحية Anyone'})`);
+          }
+
+          if (!data || data.ok !== true || !Array.isArray(data.subscribers)) {
+            const detail = data && data.error ? data.error : 'توقع { ok: true, subscribers }';
+            throw new Error(`صيغة رد غير مطابقة (${detail})`);
+          }
+
+          return data;
         })
-        .catch(() => {
-          setOnlineSyncIndicator('error', 'تعذر الاتصال بـ Google Sheets');
-          if (notifyUser) showToast('تعذر الاتصال برابط Google Sheets');
+        .then(data => {
+          subscribersData = data.subscribers.map((item, idx) => ({
+            id: String(item.id || ('sub-' + Date.now() + '-' + idx)),
+            name: String(item.name || '').trim(),
+            phone: String(item.phone || '').replace(/[^0-9]/g, ''),
+            pkg: String(item.pkg || '').trim(),
+            renewalDate: normalizeDateStr(item.renewalDate),
+            lastActivatedAt: normalizeDateStr(item.lastActivatedAt),
+            activationStatus: String(item.activationStatus || '').trim()
+          })).filter(s => s.name && s.phone);
+
+          try {
+            localStorage.setItem(STORAGE_KEYS.subscribers, JSON.stringify(subscribersData));
+          } catch (e) {}
+
+          if (data.profile && typeof data.profile === 'object') {
+            currentProfile = {
+              ...defaultProfile,
+              ...currentProfile,
+              ...data.profile,
+              sheetsWebhookUrl: url
+            };
+            try {
+              localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(currentProfile));
+            } catch (e) {}
+            applyProfileToUI();
+          }
+
+          if (Array.isArray(data.packages) && data.packages.length > 0) {
+            packagesData = data.packages;
+            try {
+              localStorage.setItem(STORAGE_KEYS.packages, JSON.stringify(packagesData));
+            } catch (e) {}
+            updatePackageCounters();
+            renderPackages();
+            updateAdvisorRecommendation();
+          }
+
+          renderSubscribersList();
+          refreshAdminDueAlertBanner();
+          setOnlineSyncIndicator('synced', `تمت المزامنة (${subscribersData.length} مشترك)`);
+          if (notifyUser) showToast(`تم سحب ومزامنة البيانات (${subscribersData.length} مشترك)`);
+        })
+        .catch((err) => {
+          const reason = err && err.message ? err.message : 'تعذر الاتصال بالرابط';
+          setOnlineSyncIndicator('error', `تعذر السحب: ${reason}`);
+          if (notifyUser) showToast(`تعذر السحب: ${reason}`);
         });
     }
 
-    function syncSubscribersToGoogleSheets(notifyUser = true) {
+    function syncAllToGoogleSheets(notifyUser = true) {
       const url = (currentProfile.sheetsWebhookUrl || '').trim();
       if (!url) {
-        if (notifyUser) showToast('أضف رابط Google Apps Script أولاً من تبويب الكارت والرسالة');
+        if (notifyUser) showToast('أضف رابط Google Apps Script أولاً من تبويب الإعدادات والمزامنة');
         return;
       }
+
+      const safeProfile = { ...currentProfile };
+      delete safeProfile.sheetsWebhookUrl;
 
       setOnlineSyncIndicator('syncing', 'جاري حفظ ومزامنة البيانات أونلاين...');
       fetch(url, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           syncedAt: new Date().toISOString(),
           brand: currentProfile.name,
+          profile: safeProfile,
+          packages: packagesData,
           subscribers: subscribersData.map(sub => ({
             ...sub,
-            daysLeft: getRemainingDays(sub.renewalDate)
+            renewalDate: normalizeDateStr(sub.renewalDate),
+            lastActivatedAt: normalizeDateStr(sub.lastActivatedAt),
+            daysLeft: getRemainingDays(sub.renewalDate),
+            reminderMessage: buildReminderMessage(sub)
           }))
         })
       }).then(() => {
         setOnlineSyncIndicator('synced', `تمت المزامنة (${subscribersData.length} مشترك)`);
-        if (notifyUser) showToast(`تمت مزامنة ${subscribersData.length} مشترك مع Google Sheets`);
+        if (notifyUser) showToast(`تمت مزامنة البيانات (${subscribersData.length} مشترك)`);
       }).catch(() => {
         setOnlineSyncIndicator('error', 'فشل الإرسال إلى Google Sheets');
         if (notifyUser) showToast('تعذر الاتصال برابط Google Sheets');
@@ -1487,13 +1658,14 @@
     }
 
     function getRemainingDays(dateStr) {
-      if (!dateStr) return null;
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const parts = String(dateStr).split('-').map(Number);
-      if (parts.length !== 3 || parts.some(isNaN)) return null;
-      const target = new Date(parts[0], parts[1] - 1, parts[2]);
-      return Math.round((target - today) / (1000 * 60 * 60 * 24));
+      const cleanDate = normalizeDateStr(dateStr);
+      if (!cleanDate) return null;
+      const todayParts = getTodayDateStrCairo().split('-').map(Number);
+      const targetParts = cleanDate.split('-').map(Number);
+      if (todayParts.length !== 3 || targetParts.length !== 3 || [...todayParts, ...targetParts].some(isNaN)) return null;
+      const todayUtc = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]);
+      const targetUtc = Date.UTC(targetParts[0], targetParts[1] - 1, targetParts[2]);
+      return Math.round((targetUtc - todayUtc) / (1000 * 60 * 60 * 24));
     }
 
     function buildReminderMessage(sub) {
@@ -1507,7 +1679,7 @@
         .replace(/\{name\}/g, sub.name || '')
         .replace(/\{phone\}/g, sub.phone || '')
         .replace(/\{package\}/g, sub.pkg || '')
-        .replace(/\{date\}/g, sub.renewalDate || '')
+        .replace(/\{date\}/g, normalizeDateStr(sub.renewalDate) || '')
         .replace(/\{payment\}/g, paymentText)
         .replace(/\{brand\}/g, brandName);
     }
@@ -1518,12 +1690,24 @@
       return digits.startsWith('20') ? digits : ('20' + digits.replace(/^0+/, ''));
     }
 
+    function resetSubscriberFilters() {
+      const searchEl = document.getElementById('subscriberSearchInput');
+      const dueEl = document.getElementById('subscriberDueOnlyCheckbox');
+      const actEl = document.getElementById('subscriberActivatedTodayCheckbox');
+      const sortEl = document.getElementById('subscriberSortSelect');
+      if (searchEl) searchEl.value = '';
+      if (dueEl) dueEl.checked = false;
+      if (actEl) actEl.checked = false;
+      if (sortEl) sortEl.value = 'due-asc';
+      renderSubscribersList();
+    }
+
     function addSubscriberItem(e) {
       e.preventDefault();
       const name = document.getElementById('subNameInput').value.trim();
       const phone = document.getElementById('subPhoneInput').value.trim().replace(/[^0-9]/g, '');
       const pkg = document.getElementById('subPackageInput').value.trim();
-      const renewalDate = document.getElementById('subRenewalDateInput').value;
+      const renewalDate = normalizeDateStr(document.getElementById('subRenewalDateInput').value);
 
       if (!name || !phone || !pkg || !renewalDate) return;
 
@@ -1532,7 +1716,9 @@
         name,
         phone,
         pkg,
-        renewalDate
+        renewalDate,
+        lastActivatedAt: '',
+        activationStatus: 'pending'
       });
       saveSubscribers(true);
       renderSubscribersList();
@@ -1598,9 +1784,9 @@
           sub.name || '',
           sub.phone || '',
           sub.pkg || '',
-          sub.renewalDate || '',
+          normalizeDateStr(sub.renewalDate) || '',
           daysLeft ?? '',
-          sub.lastActivatedAt || '',
+          normalizeDateStr(sub.lastActivatedAt) || '',
           buildReminderMessage(sub)
         ].map(escapeCsvCell).join(',');
       });
@@ -1608,7 +1794,7 @@
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = `WE_Subscribers_${new Date().toISOString().slice(0, 10)}.csv`;
+      link.download = `WE_Subscribers_${getTodayDateStrCairo()}.csv`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1620,7 +1806,7 @@
       const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.download = `WE_Subscribers_${new Date().toISOString().slice(0, 10)}.json`;
+      link.download = `WE_Subscribers_${getTodayDateStrCairo()}.json`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -1651,8 +1837,9 @@
             name: String(item.name || '').trim(),
             phone: String(item.phone || '').replace(/[^0-9]/g, ''),
             pkg: String(item.pkg || '').trim(),
-            renewalDate: String(item.renewalDate || '').trim(),
-            lastActivatedAt: item.lastActivatedAt || ''
+            renewalDate: normalizeDateStr(item.renewalDate),
+            lastActivatedAt: normalizeDateStr(item.lastActivatedAt),
+            activationStatus: String(item.activationStatus || '').trim()
           })).filter(item => item.name && item.phone);
 
           saveSubscribers(true);
@@ -1672,7 +1859,7 @@
 
       const todayStr = getTodayDateStrCairo();
       const totalCount = subscribersData.length;
-      const activatedTodayCount = subscribersData.filter(s => s.lastActivatedAt === todayStr).length;
+      const activatedTodayCount = subscribersData.filter(s => normalizeDateStr(s.lastActivatedAt) === todayStr).length;
       const dueOneDayCount = subscribersData.filter(s => getRemainingDays(s.renewalDate) === 1).length;
 
       bar.innerHTML = `
@@ -1691,30 +1878,67 @@
       `;
     }
 
+    function sortSubscribersList(list, sortMode) {
+      const copy = [...list];
+      if (sortMode === 'due-desc') {
+        return copy.sort((a, b) => {
+          const da = getRemainingDays(a.renewalDate) ?? 999999;
+          const db = getRemainingDays(b.renewalDate) ?? 999999;
+          return db - da;
+        });
+      }
+      if (sortMode === 'activated-desc') {
+        return copy.sort((a, b) => normalizeDateStr(b.lastActivatedAt).localeCompare(normalizeDateStr(a.lastActivatedAt)));
+      }
+      if (sortMode === 'name-asc') {
+        return copy.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
+      }
+      return copy.sort((a, b) => {
+        const da = getRemainingDays(a.renewalDate) ?? 999999;
+        const db = getRemainingDays(b.renewalDate) ?? 999999;
+        return da - db;
+      });
+    }
+
     function renderSubscribersList() {
       renderSubscribersSummary();
       const box = document.getElementById('subscribersListContainer');
+      const countLabel = document.getElementById('subscribersFilterCountText');
       if (!box) return;
 
+      const searchQuery = (document.getElementById('subscriberSearchInput')?.value || '').trim().toLowerCase();
+      const sortMode = document.getElementById('subscriberSortSelect')?.value || 'due-asc';
       const dueOnly = Boolean(document.getElementById('subscriberDueOnlyCheckbox')?.checked);
       const actTodayOnly = Boolean(document.getElementById('subscriberActivatedTodayCheckbox')?.checked);
       const todayStr = getTodayDateStrCairo();
 
-      const filteredList = subscribersData.filter(sub => {
+      const filtered = subscribersData.filter(sub => {
         if (dueOnly && getRemainingDays(sub.renewalDate) !== 1) return false;
-        if (actTodayOnly && sub.lastActivatedAt !== todayStr) return false;
+        if (actTodayOnly && normalizeDateStr(sub.lastActivatedAt) !== todayStr) return false;
+        if (searchQuery) {
+          const matchesText = [sub.name, sub.phone, sub.pkg, normalizeDateStr(sub.renewalDate)]
+            .some(v => String(v || '').toLowerCase().includes(searchQuery));
+          if (!matchesText) return false;
+        }
         return true;
       });
 
-      if (filteredList.length === 0) {
-        box.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.02] rounded-2xl border border-white/10">لا يوجد مشتركين مطابقين للعرض الحالي.</div>`;
+      const sortedList = sortSubscribersList(filtered, sortMode);
+      if (countLabel) {
+        countLabel.textContent = `عرض ${sortedList.length} من أصل ${subscribersData.length} مشترك`;
+      }
+
+      if (sortedList.length === 0) {
+        box.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.02] rounded-2xl border border-white/10">لا يوجد مشتركين مطابقين للعرض أو البحث الحالي.</div>`;
         return;
       }
 
-      box.innerHTML = filteredList.map(sub => {
-        const daysLeft = getRemainingDays(sub.renewalDate);
+      box.innerHTML = sortedList.map(sub => {
+        const cleanRenewal = normalizeDateStr(sub.renewalDate);
+        const cleanLastAct = normalizeDateStr(sub.lastActivatedAt);
+        const daysLeft = getRemainingDays(cleanRenewal);
         const isOneDayLeft = daysLeft === 1;
-        const isActivatedToday = sub.lastActivatedAt === todayStr;
+        const isActivatedToday = cleanLastAct === todayStr;
 
         const statusBadge = daysLeft === null
           ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">غير محدد</span>`
@@ -1722,8 +1946,8 @@
             ? `<span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-obsidian">متبقي يوم واحد للتجديد</span>`
             : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">متبقي ${daysLeft} يوم</span>`;
 
-        const activationBadge = sub.lastActivatedAt
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isActivatedToday ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-goldLight'}">${isActivatedToday ? 'مفعّل اليوم' : `آخر تفعيل: ${escapeHtmlAttr(sub.lastActivatedAt)}`}</span>`
+        const activationBadge = cleanLastAct
+          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isActivatedToday ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-goldLight'}">${isActivatedToday ? 'مفعّل اليوم' : `آخر تفعيل: ${escapeHtmlAttr(cleanLastAct)}`}</span>`
           : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400">بانتظار التفعيل</span>`;
 
         return `
@@ -1737,7 +1961,7 @@
                   ${activationBadge}
                 </div>
                 <div class="text-[11px] text-slate-300">
-                  الباقة: <strong class="text-white">${escapeHtmlAttr(sub.pkg)}</strong> • تاريخ التجديد: <span dir="ltr" class="font-mono">${escapeHtmlAttr(sub.renewalDate)}</span>
+                  الباقة: <strong class="text-white">${escapeHtmlAttr(sub.pkg)}</strong> • تاريخ التجديد: <span dir="ltr" class="font-mono">${escapeHtmlAttr(cleanRenewal)}</span>
                 </div>
               </div>
 
@@ -1757,7 +1981,7 @@
 
             <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span class="text-slate-400 text-[10px]">
-                ${sub.lastActivatedAt ? `تم التفعيل بتاريخ: <strong class="text-slate-200 font-mono">${escapeHtmlAttr(sub.lastActivatedAt)}</strong>` : 'لم يتم تسجيل تفعيل بعد'}
+                ${cleanLastAct ? `تم التفعيل بتاريخ: <strong class="text-slate-200 font-mono">${escapeHtmlAttr(cleanLastAct)}</strong>` : 'لم يتم تسجيل تفعيل بعد'}
               </span>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <button type="button" onclick="confirmMonthlyPackageActivation('${sub.id}', true)" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black flex items-center gap-1 cursor-pointer">
@@ -1800,13 +2024,6 @@
     function initApp() {
       if (appInitialized) return;
       appInitialized = true;
-
-      if (window.__SEEDED_PROFILE__ && typeof window.__SEEDED_PROFILE__ === 'object') {
-        defaultProfile = { ...defaultProfile, ...window.__SEEDED_PROFILE__ };
-      }
-      if (Array.isArray(window.__SEEDED_PACKAGES__) && window.__SEEDED_PACKAGES__.length > 0) {
-        packagesData = window.__SEEDED_PACKAGES__;
-      }
 
       loadProfileFromStorage();
       loadSubscribers();
