@@ -15,9 +15,7 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          },
+          fontFamily: { cairo: ['Cairo', 'sans-serif'] },
           colors: {
             royalPurple: '#38145C',
             deepPurple: '#220A3A',
@@ -46,61 +44,33 @@
       color: #F8FAFC;
       min-height: 100vh;
     }
-
     .luxury-glass {
       background: linear-gradient(145deg, rgba(34, 10, 58, 0.88), rgba(18, 9, 32, 0.95));
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(252, 211, 77, 0.24);
     }
-
     .gold-border-card {
       border: 1.5px solid rgba(245, 158, 11, 0.52);
       box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45), 0 0 22px rgba(245, 158, 11, 0.14);
     }
-
     .gold-btn {
       background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
       color: #0E0718;
       font-weight: 800;
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
-    .gold-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.36);
-      filter: brightness(1.05);
-    }
-
+    .gold-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245, 158, 11, 0.36); filter: brightness(1.05); }
     .we-btn {
       background: linear-gradient(135deg, #581C87 0%, #4C1D95 55%, #701A75 100%);
       border: 1px solid rgba(252, 211, 77, 0.35);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-
-    .we-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(112, 26, 117, 0.42);
-      filter: brightness(1.08);
-    }
-
-    .aw-badge-ring {
-      background: conic-gradient(from 140deg, #F59E0B, #FCD34D, #C026D3, #7E22CE, #F59E0B);
-    }
-
-    .page-view {
-      display: none;
-      animation: pageFadeIn 0.22s ease;
-    }
-
-    .page-view.active-page {
-      display: block;
-    }
-
-    @keyframes pageFadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .we-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(112, 26, 117, 0.42); filter: brightness(1.08); }
+    .aw-badge-ring { background: conic-gradient(from 140deg, #F59E0B, #FCD34D, #C026D3, #7E22CE, #F59E0B); }
+    .page-view { display: none; animation: pageFadeIn 0.22s ease; }
+    .page-view.active-page { display: block; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-400 selection:text-obsidian">
@@ -112,8 +82,7 @@
   </div>
 
   <main class="max-w-xl mx-auto px-4 py-6 sm:py-8">
-
-    <!-- الصفحة 1: الواجهة الرئيسية الهادئة -->
+    <!-- الصفحة 1 -->
     <div id="page1" class="page-view active-page space-y-4">
       <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-7 shadow-purpleGlow">
         <div class="flex items-center justify-between gap-2 mb-5">
@@ -121,7 +90,6 @@
             <span id="availabilityDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
             <span id="availabilityLabel" class="font-extrabold text-emerald-300">متاح للرد الفوري الآن</span>
           </div>
-
           <button type="button" onclick="openQrModal()" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
             <i class="fa-solid fa-qrcode text-goldPrimary"></i>
             <span>QR</span>
@@ -129,25 +97,9 @@
         </div>
 
         <div class="flex flex-col items-center text-center mb-6">
-          <button
-            type="button"
-            id="adminLogoTrigger"
-            ondblclick="handleLogoAdminTrigger()"
-            onclick="handleSingleLogoClick()"
-            onpointerdown="startLogoLongPress()"
-            onpointerup="cancelLogoLongPress()"
-            onpointerleave="cancelLogoLongPress()"
-            aria-label="شعار عروض وي"
-            class="group relative mb-4 rounded-full p-1 aw-badge-ring shadow-goldGlow focus:outline-none cursor-pointer transition-transform duration-200 hover:scale-105"
-          >
+          <button type="button" id="adminLogoTrigger" ondblclick="handleLogoAdminTrigger()" onclick="handleSingleLogoClick()" onpointerdown="startLogoLongPress()" onpointerup="cancelLogoLongPress()" onpointerleave="cancelLogoLongPress()" aria-label="شعار عروض وي" class="group relative mb-4 rounded-full p-1 aw-badge-ring shadow-goldGlow focus:outline-none cursor-pointer transition-transform duration-200 hover:scale-105">
             <div id="avatarContainer" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#1C0B32] flex flex-col items-center justify-center overflow-hidden select-none">
-              <img
-                id="avatarCustomImg"
-                src="assets/logo.jpg"
-                alt="لوجو WE"
-                class="w-full h-full object-cover"
-                onerror="handleLogoImageError(this)"
-              />
+              <img id="avatarCustomImg" src="assets/logo.jpg" alt="لوجو WE" class="w-full h-full object-cover" onerror="handleLogoImageError(this)" />
               <div id="avatarFallbackBadge" class="hidden flex-col items-center justify-center w-full h-full bg-gradient-to-b from-[#38145C] to-[#160828] px-1">
                 <i class="fa-solid fa-crown text-goldLight text-sm mb-0.5"></i>
                 <span id="avatarLogoText" class="text-xl sm:text-2xl font-black tracking-wider text-goldLight leading-none">WE</span>
@@ -156,15 +108,9 @@
             <span class="w-4 h-4 rounded-full bg-emerald-400 border-2 border-obsidian shadow absolute bottom-1 right-1"></span>
           </button>
 
-          <h1 id="profileName" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-1">
-            عروض وي مع المهندس
-          </h1>
-          <p id="profileTitle" class="text-sm font-bold text-goldLight mb-2">
-            تفعيل باقات الموبايل الشهرية ومتابعة التجديد
-          </p>
-          <p id="profileBio" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">
-            اختر الباقة المناسبة لاستخدامك وابدأ التفعيل المباشر عبر واتساب.
-          </p>
+          <h1 id="profileName" class="text-2xl sm:text-3xl font-black tracking-tight text-white mb-1">عروض وي مع المهندس</h1>
+          <p id="profileTitle" class="text-sm font-bold text-goldLight mb-2">تفعيل باقات الموبايل الشهرية ومتابعة التجديد</p>
+          <p id="profileBio" class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-md">اختر الباقة المناسبة لاستخدامك وابدأ التفعيل المباشر عبر واتساب.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -172,7 +118,6 @@
             <i class="fa-solid fa-sim-card text-base"></i>
             <span>الباقات الشهرية (<span id="homePkgCount">11</span>)</span>
           </button>
-
           <a id="whatsappDirectBtn" href="https://wa.me/201507479666" target="_blank" rel="noopener noreferrer" class="we-btn text-white py-3.5 px-4 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2">
             <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
             <span>تواصل واتساب</span>
@@ -182,32 +127,21 @@
 
       <section class="luxury-glass rounded-3xl p-4 sm:p-5 border border-white/10 space-y-2.5">
         <button type="button" onclick="navigateToPage('page2')" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-goldPrimary/35 text-white text-xs sm:text-sm font-extrabold flex items-center justify-between transition cursor-pointer">
-          <span class="flex items-center gap-2.5">
-            <i class="fa-solid fa-layer-group text-goldPrimary"></i>
-            <span>صفحة الباقات والفئات</span>
-          </span>
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-layer-group text-goldPrimary"></i><span>صفحة الباقات والفئات</span></span>
           <i class="fa-solid fa-arrow-left text-xs text-goldLight"></i>
         </button>
-
         <button type="button" onclick="navigateToPage('page3')" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white text-xs sm:text-sm font-extrabold flex items-center justify-between transition cursor-pointer">
-          <span class="flex items-center gap-2.5">
-            <i class="fa-solid fa-wand-magic-sparkles text-goldPrimary"></i>
-            <span>صفحة المساعد الذكي لاختيار الباقة</span>
-          </span>
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-wand-magic-sparkles text-goldPrimary"></i><span>صفحة المساعد الذكي لاختيار الباقة</span></span>
           <i class="fa-solid fa-arrow-left text-xs text-goldPrimary"></i>
         </button>
-
         <button type="button" onclick="navigateToPage('page4')" class="w-full py-3.5 px-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-slate-200 text-xs sm:text-sm font-extrabold flex items-center justify-between transition cursor-pointer">
-          <span class="flex items-center gap-2.5">
-            <i class="fa-solid fa-circle-question text-goldPrimary"></i>
-            <span>تأكيد التجديد بالسكرين والأسئلة الشائعة</span>
-          </span>
+          <span class="flex items-center gap-2.5"><i class="fa-solid fa-circle-question text-goldPrimary"></i><span>تأكيد التجديد بالسكرين والأسئلة الشائعة</span></span>
           <i class="fa-solid fa-arrow-left text-xs text-slate-400"></i>
         </button>
       </section>
     </div>
 
-    <!-- الصفحة 2: الباقات الشهرية (11 باقة) -->
+    <!-- الصفحة 2 -->
     <div id="page2" class="page-view space-y-4">
       <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -216,12 +150,9 @@
             <h2 class="text-lg sm:text-xl font-black text-white">اختر الباقة المناسبة</h2>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="navigateToPage('page3')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-goldLight cursor-pointer">
-              المساعد الذكي
-            </button>
+            <button type="button" onclick="navigateToPage('page3')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-goldLight cursor-pointer">المساعد الذكي</button>
             <button type="button" onclick="navigateToPage('page1')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-goldLight flex items-center gap-1 cursor-pointer">
-              <i class="fa-solid fa-arrow-right"></i>
-              <span>الرئيسية</span>
+              <i class="fa-solid fa-arrow-right"></i><span>الرئيسية</span>
             </button>
           </div>
         </div>
@@ -241,34 +172,19 @@
 
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="filterCategory('starter')" data-cat-btn="starter" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-white/10 hover:border-goldPrimary/40 transition cursor-pointer">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-white">باقات التوفير</span>
-              <span id="count-starter" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">3</span>
-            </div>
+            <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold text-white">باقات التوفير</span><span id="count-starter" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">3</span></div>
             <p class="text-[11px] text-slate-300">200 إلى 315 جنيه</p>
           </button>
-
           <button type="button" onclick="filterCategory('mid')" data-cat-btn="mid" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-white/10 hover:border-goldPrimary/40 transition cursor-pointer">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-white">الباقات المتوسطة</span>
-              <span id="count-mid" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">4</span>
-            </div>
+            <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold text-white">الباقات المتوسطة</span><span id="count-mid" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">4</span></div>
             <p class="text-[11px] text-slate-300">400 إلى 640 جنيه</p>
           </button>
-
           <button type="button" onclick="filterCategory('royal')" data-cat-btn="royal" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-white/10 hover:border-goldPrimary/40 transition cursor-pointer">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-white">الباقات الملكية</span>
-              <span id="count-royal" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">4</span>
-            </div>
+            <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold text-white">الباقات الملكية</span><span id="count-royal" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-goldLight">4</span></div>
             <p class="text-[11px] text-slate-300">710 إلى 980 جنيه</p>
           </button>
-
           <button type="button" onclick="filterCategory('all')" data-cat-btn="all" class="cat-filter-btn luxury-glass rounded-2xl p-3 text-right border border-goldPrimary/70 transition cursor-pointer">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-extrabold text-goldLight">جميع الباقات</span>
-              <span id="count-all" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-goldPrimary text-obsidian">11</span>
-            </div>
+            <div class="flex items-center justify-between mb-1"><span class="text-xs font-extrabold text-goldLight">جميع الباقات</span><span id="count-all" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-goldPrimary text-obsidian">11</span></div>
             <p class="text-[11px] text-slate-300">عرض كافة العروض</p>
           </button>
         </div>
@@ -282,24 +198,19 @@
 
         <div class="pt-2">
           <button type="button" onclick="navigateToPage('page1')" class="w-full py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-house text-goldPrimary"></i>
-            <span>الرجوع للصفحة الرئيسية</span>
+            <i class="fa-solid fa-house text-goldPrimary"></i><span>الرجوع للصفحة الرئيسية</span>
           </button>
         </div>
       </section>
     </div>
 
-    <!-- الصفحة 3: المساعد الذكي المستقل -->
+    <!-- الصفحة 3 -->
     <div id="page3" class="page-view space-y-4">
       <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <div>
-            <span class="text-[11px] font-extrabold text-goldPrimary">ترشيح فوري ذكي</span>
-            <h2 class="text-lg sm:text-xl font-black text-white">المساعد الذكي لاختيار الباقة</h2>
-          </div>
+          <div><span class="text-[11px] font-extrabold text-goldPrimary">ترشيح فوري ذكي</span><h2 class="text-lg sm:text-xl font-black text-white">المساعد الذكي لاختيار الباقة</h2></div>
           <button type="button" onclick="navigateToPage('page1')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-goldLight flex items-center gap-1 cursor-pointer">
-            <i class="fa-solid fa-arrow-right"></i>
-            <span>الرئيسية</span>
+            <i class="fa-solid fa-arrow-right"></i><span>الرئيسية</span>
           </button>
         </div>
 
@@ -339,36 +250,24 @@
           </div>
           <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
             <div id="advisorPkgPrice" class="text-lg font-black text-white"></div>
-            <button type="button" id="advisorOrderBtn" class="gold-btn px-4 py-2 rounded-xl text-xs font-black cursor-pointer">
-              اطلب هذه الباقة
-            </button>
+            <button type="button" id="advisorOrderBtn" class="gold-btn px-4 py-2 rounded-xl text-xs font-black cursor-pointer">اطلب هذه الباقة</button>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 pt-2">
-          <button type="button" onclick="navigateToPage('page2')" class="we-btn text-white py-3 px-4 rounded-2xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-sim-card"></i>
-            <span>عرض كل الباقات</span>
-          </button>
-          <button type="button" onclick="navigateToPage('page1')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-house text-goldPrimary"></i>
-            <span>الرجوع للرئيسية</span>
-          </button>
+          <button type="button" onclick="navigateToPage('page2')" class="we-btn text-white py-3 px-4 rounded-2xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-sim-card"></i><span>عرض كل الباقات</span></button>
+          <button type="button" onclick="navigateToPage('page1')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-house text-goldPrimary"></i><span>الرجوع للرئيسية</span></button>
         </div>
       </section>
     </div>
 
-    <!-- الصفحة 4: تأكيد التجديد بالسكرين والأسئلة الشائعة والتواصل -->
+    <!-- الصفحة 4 -->
     <div id="page4" class="page-view space-y-4">
       <section class="luxury-glass gold-border-card rounded-3xl p-5 sm:p-6 space-y-4">
         <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
-          <div>
-            <span class="text-[11px] font-extrabold text-goldPrimary">تأكيد الجدية والتواصل</span>
-            <h2 class="text-lg sm:text-xl font-black text-white">تأكيد التجديد بالسكرين والأسئلة</h2>
-          </div>
+          <div><span class="text-[11px] font-extrabold text-goldPrimary">تأكيد الجدية والتواصل</span><h2 class="text-lg sm:text-xl font-black text-white">تأكيد التجديد بالسكرين والأسئلة</h2></div>
           <button type="button" onclick="navigateToPage('page1')" class="px-3 py-1.5 rounded-xl bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-extrabold text-goldLight flex items-center gap-1 cursor-pointer">
-            <i class="fa-solid fa-arrow-right"></i>
-            <span>الرئيسية</span>
+            <i class="fa-solid fa-arrow-right"></i><span>الرئيسية</span>
           </button>
         </div>
 
@@ -377,20 +276,15 @@
             <div class="font-extrabold text-goldLight mb-0.5">وسيلة الدفع والشحن</div>
             <div id="faqPaymentText" class="text-slate-200 font-bold">فودافون كاش أو أي محفظة إلكترونية: 01507479666</div>
           </div>
-          <button type="button" onclick="copyPaymentNumber()" class="px-3 py-2 rounded-xl bg-goldPrimary text-obsidian font-black shrink-0 cursor-pointer">
-            نسخ المحفظة
-          </button>
+          <button type="button" onclick="copyPaymentNumber()" class="px-3 py-2 rounded-xl bg-goldPrimary text-obsidian font-black shrink-0 cursor-pointer">نسخ المحفظة</button>
         </div>
 
-        <!-- نموذج تأكيد التجديد وإرفاق سكرين التحويل -->
         <div class="p-4 rounded-2xl bg-obsidian/80 border border-goldPrimary/40 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-black text-goldLight">تأكيد تجديد أول الشهر (تحويل + سكرين شوت)</h3>
             <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">أولوية التفعيل</span>
           </div>
-          <p class="text-[11px] text-slate-300 leading-relaxed">
-            لتثبيت دور التفعيل في بداية الشهر بدون تعطيل، حوّل المبلغ وارفع سكرين شوت التحويل هنا ليتم تسجيله وتأكيده على واتساب.
-          </p>
+          <p class="text-[11px] text-slate-300 leading-relaxed">لتثبيت دور التفعيل في بداية الشهر بدون تعطيل، حوّل المبلغ وارفع سكرين شوت التحويل هنا ليتم تسجيله وتأكيده على واتساب.</p>
 
           <form id="renewalProofForm" onsubmit="submitRenewalProof(event)" class="space-y-2.5 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -406,17 +300,13 @@
                 <option value="delay">3️⃣ تأجيل للشهر القادم</option>
               </select>
             </div>
-
             <label class="block rounded-xl border border-dashed border-amber-400/60 bg-amber-500/5 p-3 cursor-pointer">
               <span class="block font-bold text-amber-300 mb-1">إرفاق سكرين شوت تحويل الفلوس (إجباري للتأكيد)</span>
               <input type="file" id="renProofFile" accept="image/*" required onchange="previewRenewalProof(this)" class="block w-full text-[11px] text-slate-300" />
             </label>
-
             <img id="renProofPreview" alt="معاينة سكرين التحويل" class="hidden max-h-44 rounded-xl border border-white/10 object-contain mx-auto" />
-
             <button type="submit" id="renSubmitBtn" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-cloud-arrow-up"></i>
-              <span>إرسال طلب التجديد مع السكرين</span>
+              <i class="fa-solid fa-cloud-arrow-up"></i><span>إرسال طلب التجديد مع السكرين</span>
             </button>
           </form>
         </div>
@@ -437,103 +327,68 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <a id="faqWaBtn" href="https://wa.me/201507479666" target="_blank" rel="noopener noreferrer" class="gold-btn py-3 px-4 rounded-2xl text-xs font-black flex items-center justify-center gap-2">
-            <i class="fa-brands fa-whatsapp text-sm"></i>
-            <span>تواصل واتساب</span>
-          </a>
-          <button type="button" onclick="navigateToPage('page1')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-house text-goldPrimary"></i>
-            <span>الرجوع للرئيسية</span>
-          </button>
+          <a id="faqWaBtn" href="https://wa.me/201507479666" target="_blank" rel="noopener noreferrer" class="gold-btn py-3 px-4 rounded-2xl text-xs font-black flex items-center justify-center gap-2"><i class="fa-brands fa-whatsapp text-sm"></i><span>تواصل واتساب</span></a>
+          <button type="button" onclick="navigateToPage('page1')" class="py-3 px-4 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer"><i class="fa-solid fa-house text-goldPrimary"></i><span>الرجوع للرئيسية</span></button>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-white/10">
-          <a id="callDirectBtn" href="tel:+201507479666" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-phone text-goldPrimary"></i>
-            <span>اتصال</span>
-          </a>
-          <button type="button" onclick="copyPhoneNumber()" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i class="fa-regular fa-copy text-goldPrimary"></i>
-            <span>نسخ الرقم</span>
-          </button>
-          <button type="button" onclick="shareDigitalCard()" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
-            <i class="fa-solid fa-share-nodes text-goldPrimary"></i>
-            <span>مشاركة</span>
-          </button>
+          <a id="callDirectBtn" href="tel:+201507479666" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition"><i class="fa-solid fa-phone text-goldPrimary"></i><span>اتصال</span></a>
+          <button type="button" onclick="copyPhoneNumber()" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"><i class="fa-regular fa-copy text-goldPrimary"></i><span>نسخ الرقم</span></button>
+          <button type="button" onclick="shareDigitalCard()" class="py-2.5 px-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 text-slate-200 font-bold flex items-center justify-center gap-1.5 transition cursor-pointer"><i class="fa-solid fa-share-nodes text-goldPrimary"></i><span>مشاركة</span></button>
         </div>
       </section>
     </div>
   </main>
 
-  <!-- نافذة رمز QR وباركود واتساب -->
+  <!-- QR Modal -->
   <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this) closeQrModal()">
     <div class="bg-white text-slate-900 w-full max-w-sm rounded-3xl p-6 text-center space-y-4 shadow-2xl">
       <div class="flex items-center justify-between">
         <span class="text-xs font-extrabold text-purple-900">رمز QR السريع</span>
-        <button type="button" onclick="closeQrModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" onclick="closeQrModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="modalQrContainer" class="flex items-center justify-center py-2"></div>
       <p class="text-xs text-slate-600 font-bold">امسح الكود للوصول السريع لصفحة العروض</p>
       <div class="pt-3 border-t border-slate-200 text-slate-800 space-y-2">
         <div class="text-[11px] font-black text-emerald-700">باركود تواصل واتساب</div>
         <img id="whatsappBarcodeImgPreview" src="assets/wa-qr.jpeg" alt="باركود واتساب" class="max-h-52 w-auto object-contain mx-auto rounded-2xl border border-emerald-500/30 bg-emerald-500 p-1" onerror="this.style.display='none'" />
-        <a id="whatsappBarcodeDownloadLink" href="assets/wa-qr.jpeg" download="WE_WhatsApp_QR.jpeg" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-emerald-700 hover:underline">
-          <i class="fa-solid fa-image"></i>
-          <span>تحميل صورة باركود واتساب</span>
-        </a>
+        <a id="whatsappBarcodeDownloadLink" href="assets/wa-qr.jpeg" download="WE_WhatsApp_QR.jpeg" class="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-emerald-700 hover:underline"><i class="fa-solid fa-image"></i><span>تحميل صورة باركود واتساب</span></a>
       </div>
     </div>
   </div>
 
-  <!-- نافذة دخول الأدمن -->
+  <!-- Admin Auth Modal -->
   <div id="adminAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" onclick="if(event.target===this) closeAdminAuthModal()">
     <div class="luxury-glass gold-border-card w-full max-w-sm rounded-3xl p-6 space-y-4">
       <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <h3 class="text-base font-black text-white flex items-center gap-2">
-          <i class="fa-solid fa-lock text-goldPrimary"></i>
-          <span>دخول الأدمن</span>
-        </h3>
-        <button type="button" onclick="closeAdminAuthModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-lock text-goldPrimary"></i><span>دخول الأدمن</span></h3>
+        <button type="button" onclick="closeAdminAuthModal()" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form onsubmit="verifyAdminPassword(event)" class="space-y-3 text-xs">
         <div>
           <label class="block font-bold text-slate-300 mb-1">كلمة المرور</label>
           <input type="password" id="adminPasswordInput" required class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-goldPrimary px-3 py-2.5 text-white outline-none" placeholder="أدخل كلمة المرور" />
         </div>
-        <button type="submit" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black cursor-pointer">
-          دخول
-        </button>
+        <button type="submit" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black cursor-pointer">دخول</button>
       </form>
     </div>
   </div>
 
-  <!-- لوحة تحكم الأدمن -->
+  <!-- Admin Panel -->
   <div id="editModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/85 backdrop-blur-sm" onclick="if(event.target===this) closeEditModal()">
     <div class="luxury-glass gold-border-card w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl p-4 sm:p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
         <div>
-          <h3 class="text-lg sm:text-xl font-black text-white">لوحة التحكم</h3>
-          <p class="text-xs text-slate-300">إدارة البيانات، اللوجو، الباقات، ومتابعة المشتركين والتفعيل</p>
+          <h3 class="text-lg sm:text-xl font-black text-white">لوحة التحكم (أونلاين بالكامل)</h3>
+          <p class="text-xs text-slate-300">الباقات واللوجو من GitHub • المشتركين والتفعيل من Google Sheets</p>
         </div>
-        <button type="button" onclick="closeEditModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button type="button" onclick="closeEditModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/15 flex items-center justify-center text-slate-200 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="grid grid-cols-3 gap-2 text-xs font-black">
-        <button type="button" id="adminTabBtn-profile" onclick="switchAdminTab('profile')" class="py-2.5 px-3 rounded-xl bg-goldPrimary text-obsidian cursor-pointer">
-          الإعدادات والمزامنة
-        </button>
-        <button type="button" id="adminTabBtn-packages" onclick="switchAdminTab('packages')" class="py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer">
-          إدارة الباقات
-        </button>
-        <button type="button" id="adminTabBtn-subscribers" onclick="switchAdminTab('subscribers')" class="py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer">
-          المشتركين والتفعيل
-        </button>
+        <button type="button" id="adminTabBtn-profile" onclick="switchAdminTab('profile')" class="py-2.5 px-3 rounded-xl bg-goldPrimary text-obsidian cursor-pointer">الإعدادات والمزامنة</button>
+        <button type="button" id="adminTabBtn-packages" onclick="switchAdminTab('packages')" class="py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer">إدارة الباقات</button>
+        <button type="button" id="adminTabBtn-subscribers" onclick="switchAdminTab('subscribers')" class="py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer">المشتركين والتفعيل</button>
       </div>
 
       <div id="adminProfilePanel" class="space-y-4">
@@ -542,47 +397,24 @@
             <div class="flex items-center gap-3 w-full sm:w-auto">
               <img id="adminLogoPreviewImg" src="assets/logo.jpg" alt="معاينة اللوجو" class="w-14 h-14 rounded-full object-cover border border-goldPrimary/50 bg-[#1C0B32] shrink-0" onerror="this.style.opacity='0.35'" />
               <div class="space-y-1 flex-1">
-                <div class="font-black text-goldLight">تغيير شعار (لوجو) التطبيق في أي وقت</div>
-                <p class="text-[11px] text-slate-300">ارفع أي صورة من جهازك أو ضع رابط صورة مباشر ويُحفظ ويتزامن تلقائياً.</p>
+                <div class="font-black text-goldLight">معاينة اللوجو للجلسة الحالية</div>
+                <p class="text-[11px] text-slate-300">لتثبيت التغيير لكل الأجهزة بدون تخزين محلي، عدّل GitHub.</p>
               </div>
             </div>
             <div class="flex items-center gap-2 flex-wrap shrink-0">
-              <button type="button" onclick="triggerLogoFilePicker()" class="px-3 py-2 rounded-xl bg-goldPrimary text-obsidian font-black flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-image"></i>
-                <span>اختيار صورة</span>
-              </button>
-              <button type="button" onclick="resetLogoToDefault()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">
-                افتراضي
-              </button>
+              <button type="button" onclick="triggerLogoFilePicker()" class="px-3 py-2 rounded-xl bg-goldPrimary text-obsidian font-black flex items-center gap-1.5 cursor-pointer"><i class="fa-solid fa-image"></i><span>اختيار صورة</span></button>
+              <button type="button" onclick="resetLogoToDefault()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">افتراضي</button>
               <input type="file" id="adminLogoFileInput" accept="image/*" onchange="handleLogoFileUpload(event)" class="hidden" />
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">اسم العرض</label>
-              <input type="text" id="inputName" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">الوصف المختصر</label>
-              <input type="text" id="inputTitle" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">رقم التواصل / واتساب (201...)</label>
-              <input type="tel" id="inputPhone" required dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">وسيلة الدفع والشحن</label>
-              <input type="text" id="inputPaymentMethod" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">رقم المحفظة / إنستاباي</label>
-              <input type="text" id="inputPaymentNumber" dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">كلمة مرور الأدمن الجديدة (اختياري)</label>
-              <input type="password" id="inputAdminPassword" dir="ltr" placeholder="اتركه فارغاً للإبقاء على الحالية" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
+            <div><label class="block font-bold text-slate-300 mb-1">اسم العرض</label><input type="text" id="inputName" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" /></div>
+            <div><label class="block font-bold text-slate-300 mb-1">الوصف المختصر</label><input type="text" id="inputTitle" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" /></div>
+            <div><label class="block font-bold text-slate-300 mb-1">رقم التواصل / واتساب (201...)</label><input type="tel" id="inputPhone" required dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" /></div>
+            <div><label class="block font-bold text-slate-300 mb-1">وسيلة الدفع والشحن</label><input type="text" id="inputPaymentMethod" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" /></div>
+            <div><label class="block font-bold text-slate-300 mb-1">رقم المحفظة / إنستاباي</label><input type="text" id="inputPaymentNumber" dir="ltr" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" /></div>
+            <div><label class="block font-bold text-slate-300 mb-1">كلمة مرور الأدمن الجديدة (اختياري)</label><input type="password" id="inputAdminPassword" dir="ltr" placeholder="اتركه فارغاً للإبقاء على الحالية" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" /></div>
             <div>
               <label class="block font-bold text-slate-300 mb-1">وضع التواجد</label>
               <select id="inputAvailabilityMode" class="w-full rounded-xl bg-[#160D2B] border border-white/15 px-3 py-2 text-white outline-none">
@@ -591,59 +423,32 @@
                 <option value="offline">غير متاح حالياً</option>
               </select>
             </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">رابط Google Apps Script للمزامنة من أي مكان</label>
-              <input type="url" id="inputSheetsWebhookUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-            </div>
+            <div><label class="block font-bold text-slate-300 mb-1">رابط Google Apps Script للمزامنة</label><input type="url" id="inputSheetsWebhookUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" /></div>
           </div>
 
-          <div>
-            <label class="block font-bold text-slate-300 mb-1">رابط أو مسار صورة اللوجو (اختياري)</label>
-            <input type="text" id="inputLogoImage" oninput="updateAdminLogoPreviewFromInput()" dir="ltr" placeholder="assets/logo.jpg أو https://..." class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" />
-          </div>
+          <div><label class="block font-bold text-slate-300 mb-1">رابط أو مسار صورة اللوجو (اختياري)</label><input type="text" id="inputLogoImage" oninput="updateAdminLogoPreviewFromInput()" dir="ltr" placeholder="assets/logo.jpg أو https://..." class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white text-left font-mono outline-none" /></div>
 
           <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">بداية ساعات العمل (0-23)</label>
-              <input type="number" id="inputStartHour" min="0" max="23" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
-            </div>
-            <div>
-              <label class="block font-bold text-slate-300 mb-1">نهاية ساعات العمل (0-23)</label>
-              <input type="number" id="inputEndHour" min="0" max="23" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" />
-            </div>
+            <div><label class="block font-bold text-slate-300 mb-1">بداية ساعات العمل (0-23)</label><input type="number" id="inputStartHour" min="0" max="23" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" /></div>
+            <div><label class="block font-bold text-slate-300 mb-1">نهاية ساعات العمل (0-23)</label><input type="number" id="inputEndHour" min="0" max="23" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none" /></div>
           </div>
 
-          <div>
-            <label class="block font-bold text-slate-300 mb-1">قالب رسالة التذكير قبل التجديد</label>
-            <textarea id="inputReminderTemplate" rows="3" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none"></textarea>
-          </div>
-
-          <div>
-            <label class="block font-bold text-slate-300 mb-1">النبذة التعريفية</label>
-            <textarea id="inputBio" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none"></textarea>
-          </div>
+          <div><label class="block font-bold text-slate-300 mb-1">قالب رسالة التذكير قبل التجديد</label><textarea id="inputReminderTemplate" rows="3" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none"></textarea></div>
+          <div><label class="block font-bold text-slate-300 mb-1">النبذة التعريفية</label><textarea id="inputBio" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-white outline-none"></textarea></div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-            <button type="submit" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-black cursor-pointer">
-              حفظ ومزامنة الكل
-            </button>
-            <button type="button" onclick="resetDefaultSettings()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold cursor-pointer">
-              استعادة الافتراضي
-            </button>
+            <button type="submit" class="gold-btn px-4 py-2.5 rounded-xl text-xs font-black cursor-pointer">تطبيق للجلسة ومزامنة الشيت</button>
+            <button type="button" onclick="resetDefaultSettings()" class="px-3.5 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 font-bold cursor-pointer">إعادة تحميل إعدادات GitHub</button>
           </div>
         </form>
       </div>
 
       <div id="adminPackagesPanel" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <p class="text-xs text-slate-300">تعديل أو إضافة أو حذف الباقات الشهرية (تُزامن تلقائياً)</p>
+          <p class="text-xs text-slate-300">معاينة/تعديل مؤقت في الجلسة (للتثبيت الدائم عدّل GitHub)</p>
           <div class="flex gap-2">
-            <button type="button" onclick="addNewPackageRow()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer">
-              + إضافة باقة
-            </button>
-            <button type="button" onclick="savePackagesFromAdmin()" class="gold-btn px-4 py-1.5 rounded-xl text-xs font-black cursor-pointer">
-              حفظ ومزامنة الباقات
-            </button>
+            <button type="button" onclick="addNewPackageRow()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold text-white cursor-pointer">+ إضافة باقة</button>
+            <button type="button" onclick="savePackagesFromAdmin()" class="gold-btn px-4 py-1.5 rounded-xl text-xs font-black cursor-pointer">تطبيق للجلسة</button>
           </div>
         </div>
         <div id="adminPackagesList" class="space-y-2.5"></div>
@@ -656,12 +461,8 @@
             <span id="onlineSyncStatusText" class="font-bold text-slate-200">المزامنة الأونلاين: بانتظار رابط Google Sheets</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="fetchAllFromGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">
-              سحب الكل من الشيت
-            </button>
-            <button type="button" onclick="syncAllToGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold cursor-pointer">
-              رفع الكل للشيت
-            </button>
+            <button type="button" onclick="fetchAllFromGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">سحب الكل من الشيت</button>
+            <button type="button" onclick="syncAllToGoogleSheets(true)" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/30 text-emerald-300 font-bold cursor-pointer">رفع الكل للشيت</button>
           </div>
         </div>
 
@@ -674,30 +475,19 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <label class="flex items-center gap-1.5 text-[11px] font-bold text-amber-200 bg-amber-500/10 border border-amber-400/30 px-3 py-1.5 rounded-xl cursor-pointer select-none">
-              <input type="checkbox" id="subscriberDueOnlyCheckbox" onchange="renderSubscribersList()" class="accent-amber-400 rounded" />
-              <span>متبقي يوم واحد فقط</span>
+              <input type="checkbox" id="subscriberDueOnlyCheckbox" onchange="renderSubscribersList()" class="accent-amber-400 rounded" /><span>متبقي يوم واحد فقط</span>
             </label>
             <label class="flex items-center gap-1.5 text-[11px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 px-3 py-1.5 rounded-xl cursor-pointer select-none">
-              <input type="checkbox" id="subscriberActivatedTodayCheckbox" onchange="renderSubscribersList()" class="accent-emerald-400 rounded" />
-              <span>المفعّل اليوم</span>
+              <input type="checkbox" id="subscriberActivatedTodayCheckbox" onchange="renderSubscribersList()" class="accent-emerald-400 rounded" /><span>المفعّل اليوم</span>
             </label>
-            <button type="button" onclick="sendRemindersToDueSubscribers()" class="gold-btn px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-brands fa-whatsapp"></i>
-              <span>تذكير مستحقي اليوم</span>
-            </button>
+            <button type="button" onclick="sendRemindersToDueSubscribers()" class="gold-btn px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer"><i class="fa-brands fa-whatsapp"></i><span>تذكير مستحقي اليوم</span></button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-obsidian/80 p-2.5 rounded-2xl border border-white/10 text-xs">
           <div class="sm:col-span-2 flex items-center gap-2">
             <i class="fa-solid fa-magnifying-glass text-goldPrimary pr-1"></i>
-            <input
-              type="text"
-              id="subscriberSearchInput"
-              oninput="renderSubscribersList()"
-              placeholder="بحث سريع بالاسم أو الرقم أو الباقة..."
-              class="w-full bg-transparent text-white placeholder:text-slate-400 outline-none text-xs"
-            />
+            <input type="text" id="subscriberSearchInput" oninput="renderSubscribersList()" placeholder="بحث سريع بالاسم أو الرقم أو الباقة..." class="w-full bg-transparent text-white placeholder:text-slate-400 outline-none text-xs" />
           </div>
           <div class="flex items-center gap-1.5">
             <select id="subscriberSortSelect" onchange="renderSubscribersList()" class="w-full rounded-xl bg-[#160D2B] border border-white/15 px-2.5 py-1.5 text-white text-[11px] outline-none">
@@ -706,14 +496,7 @@
               <option value="activated-desc">الأحدث تفعيل</option>
               <option value="name-asc">الاسم (أ - ي)</option>
             </select>
-            <button
-              type="button"
-              onclick="resetSubscriberFilters()"
-              class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] text-slate-200 font-bold shrink-0 cursor-pointer"
-              title="مسح البحث والفلاتر"
-            >
-              مسح
-            </button>
+            <button type="button" onclick="resetSubscriberFilters()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-[11px] text-slate-200 font-bold shrink-0 cursor-pointer">مسح</button>
           </div>
         </div>
 
@@ -725,22 +508,14 @@
           <input type="text" id="subPackageInput" required placeholder="الباقة (مثال: باقة 640 جنيه)" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-white outline-none" />
           <div class="flex gap-2">
             <input type="date" id="subRenewalDateInput" required class="w-full rounded-xl bg-[#160D2B] border border-white/10 px-2 py-2 text-white text-[11px] outline-none" />
-            <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shrink-0 cursor-pointer">
-              إضافة
-            </button>
+            <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold shrink-0 cursor-pointer">إضافة</button>
           </div>
         </form>
 
         <div class="flex flex-wrap items-center gap-2 text-[11px]">
-          <button type="button" onclick="exportSubscribersCsv()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">
-            تصدير CSV
-          </button>
-          <button type="button" onclick="exportSubscribersJson()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">
-            تصدير JSON
-          </button>
-          <button type="button" onclick="triggerImportSubscribersJson()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">
-            استيراد JSON
-          </button>
+          <button type="button" onclick="exportSubscribersCsv()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">تصدير CSV</button>
+          <button type="button" onclick="exportSubscribersJson()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-bold cursor-pointer">تصدير JSON</button>
+          <button type="button" onclick="triggerImportSubscribersJson()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-goldLight font-bold cursor-pointer">استيراد JSON</button>
           <input type="file" id="importSubscribersFileInput" accept=".json,application/json" onchange="handleImportSubscribersFile(event)" class="hidden" />
         </div>
 
@@ -750,11 +525,12 @@
   </div>
 
   <script>
-    const STORAGE_KEYS = {
-      profile: 'we_luxury_card_profile',
-      packages: 'we_luxury_card_packages',
-      subscribers: 'we_luxury_subscribers_list'
-    };
+    const LEGACY_STORAGE_KEYS = [
+      'we_luxury_card_profile',
+      'we_luxury_card_packages',
+      'we_luxury_subscribers_list',
+      'we_luxury_card_app_version'
+    ];
 
     const ASSETS_CONFIG = {
       logoImage: 'assets/logo.jpg',
@@ -811,6 +587,12 @@
     let logoLongPressTriggered = false;
     let appInitialized = false;
 
+    function clearLegacyLocalStorage() {
+      try {
+        LEGACY_STORAGE_KEYS.forEach(k => localStorage.removeItem(k));
+      } catch (e) {}
+    }
+
     function isSafeUrl(url) {
       const val = String(url || '').trim();
       if (!val) return false;
@@ -829,64 +611,40 @@
       const dot = document.getElementById('onlineSyncStatusDot');
       const text = document.getElementById('onlineSyncStatusText');
       if (!dot || !text) return;
-
-      if (state === 'synced') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-        text.className = 'font-bold text-emerald-300';
-      } else if (state === 'syncing') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-        text.className = 'font-bold text-amber-300';
-      } else if (state === 'error') {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
-        text.className = 'font-bold text-rose-300';
-      } else {
-        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400';
-        text.className = 'font-bold text-slate-300';
-      }
+      if (state === 'synced') { dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400'; text.className = 'font-bold text-emerald-300'; }
+      else if (state === 'syncing') { dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse'; text.className = 'font-bold text-amber-300'; }
+      else if (state === 'error') { dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400'; text.className = 'font-bold text-rose-300'; }
+      else { dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-400'; text.className = 'font-bold text-slate-300'; }
       text.textContent = message;
     }
 
     function handleLogoImageError(imgEl) {
       imgEl.classList.add('hidden');
       const badgeEl = document.getElementById('avatarFallbackBadge');
-      if (badgeEl) {
-        badgeEl.classList.remove('hidden');
-        badgeEl.classList.add('flex');
-      }
+      if (badgeEl) { badgeEl.classList.remove('hidden'); badgeEl.classList.add('flex'); }
     }
 
     function triggerLogoFilePicker() {
       const input = document.getElementById('adminLogoFileInput');
-      if (input) {
-        input.value = '';
-        input.click();
-      }
+      if (input) { input.value = ''; input.click(); }
     }
 
     function resetLogoToDefault() {
       const logoInput = document.getElementById('inputLogoImage');
       if (logoInput) logoInput.value = ASSETS_CONFIG.logoImage;
       updateAdminLogoPreviewFromInput();
-      showToast('تم ضبط اللوجو على الافتراضي (احفظ لتطبيق المزامنة)');
+      showToast('تم ضبط اللوجو على الافتراضي');
     }
 
     function updateAdminLogoPreviewFromInput() {
       const val = (document.getElementById('inputLogoImage')?.value || '').trim();
       const preview = document.getElementById('adminLogoPreviewImg');
-      if (preview) {
-        preview.src = isSafeUrl(val) ? val : ASSETS_CONFIG.logoImage;
-        preview.style.opacity = '1';
-      }
+      if (preview) { preview.src = isSafeUrl(val) ? val : ASSETS_CONFIG.logoImage; preview.style.opacity = '1'; }
     }
 
     function handleLogoFileUpload(event) {
       const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showToast('يرجى اختيار ملف صورة صالح');
-        return;
-      }
-
+      if (!file || !file.type.startsWith('image/')) return;
       const reader = new FileReader();
       reader.onload = () => {
         const img = new Image();
@@ -896,14 +654,11 @@
           const canvas = document.createElement('canvas');
           canvas.width = Math.max(1, Math.round(img.width * ratio));
           canvas.height = Math.max(1, Math.round(img.height * ratio));
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           const logoInput = document.getElementById('inputLogoImage');
-          if (logoInput) logoInput.value = dataUrl;
+          if (logoInput) logoInput.value = canvas.toDataURL('image/jpeg', 0.82);
           updateAdminLogoPreviewFromInput();
-          showToast('تم تجهيز صورة اللوجو — اضغط حفظ ومزامنة الكل');
+          showToast('تم تجهيز صورة اللوجو للجلسة الحالية');
         };
         img.src = String(reader.result || '');
       };
@@ -914,17 +669,9 @@
       const img = document.getElementById('renProofPreview');
       const file = input.files && input.files[0];
       if (!file || !img) return;
-      if (file.size > 5 * 1024 * 1024) {
-        showToast('حجم الصورة كبير، اختر صورة أقل من 5 ميجابايت');
-        input.value = '';
-        img.classList.add('hidden');
-        return;
-      }
+      if (file.size > 5 * 1024 * 1024) { showToast('حجم الصورة كبير، اختر صورة أقل من 5 ميجابايت'); input.value = ''; img.classList.add('hidden'); return; }
       const reader = new FileReader();
-      reader.onload = () => {
-        img.src = String(reader.result || '');
-        img.classList.remove('hidden');
-      };
+      reader.onload = () => { img.src = String(reader.result || ''); img.classList.remove('hidden'); };
       reader.readAsDataURL(file);
     }
 
@@ -939,8 +686,7 @@
             const canvas = document.createElement('canvas');
             canvas.width = Math.max(1, Math.round(img.width * ratio));
             canvas.height = Math.max(1, Math.round(img.height * ratio));
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', 0.78));
           };
           img.onerror = reject;
@@ -956,10 +702,7 @@
       const fileInput = document.getElementById('renProofFile');
       const submitBtn = document.getElementById('renSubmitBtn');
       const file = fileInput?.files?.[0];
-      if (!file) {
-        showToast('إرفاق سكرين شوت التحويل إجباري');
-        return;
-      }
+      if (!file) { showToast('إرفاق سكرين شوت التحويل إجباري'); return; }
 
       const name = document.getElementById('renName').value.trim();
       const phone = document.getElementById('renPhone').value.trim().replace(/[^0-9]/g, '');
@@ -971,13 +714,8 @@
       if (submitBtn) submitBtn.disabled = true;
 
       let base64Data = '';
-      try {
-        base64Data = await compressProofImageToBase64(file);
-      } catch (err) {
-        if (submitBtn) submitBtn.disabled = false;
-        showToast('تعذر قراءة صورة التحويل');
-        return;
-      }
+      try { base64Data = await compressProofImageToBase64(file); }
+      catch (err) { if (submitBtn) submitBtn.disabled = false; showToast('تعذر قراءة صورة التحويل'); return; }
 
       const webhookUrl = (currentProfile.sheetsWebhookUrl || '').trim();
       if (webhookUrl && isSafeUrl(webhookUrl)) {
@@ -989,15 +727,10 @@
             body: JSON.stringify({
               action: 'renewal_proof',
               createdAt: new Date().toISOString(),
-              name,
-              phone,
-              pkg,
-              amount,
-              confirmationStatus: decision,
-              decisionLabel,
+              name, phone, pkg, amount,
+              confirmationStatus: decision, decisionLabel,
               fileName: `${phone || 'sub'}_${Date.now()}.jpg`,
-              mimeType: 'image/jpeg',
-              base64Data
+              mimeType: 'image/jpeg', base64Data
             })
           });
         } catch (err) {}
@@ -1024,55 +757,22 @@
     }
 
     function handleSingleLogoClick() {
-      if (logoLongPressTriggered) {
-        logoLongPressTriggered = false;
-        return;
-      }
+      if (logoLongPressTriggered) { logoLongPressTriggered = false; return; }
       clearTimeout(logoClickTimer);
-      logoClickTimer = setTimeout(() => {
-        showToast('انقر مرتين أو اضغط مطولاً على اللوجو لدخول الأدمن');
-      }, 280);
+      logoClickTimer = setTimeout(() => { showToast('انقر مرتين أو اضغط مطولاً على اللوجو لدخول الأدمن'); }, 280);
     }
-
-    function handleLogoAdminTrigger() {
-      clearTimeout(logoClickTimer);
-      clearTimeout(logoLongPressTimer);
-      openEditModal();
-    }
-
+    function handleLogoAdminTrigger() { clearTimeout(logoClickTimer); clearTimeout(logoLongPressTimer); openEditModal(); }
     function startLogoLongPress() {
       logoLongPressTriggered = false;
       clearTimeout(logoLongPressTimer);
-      logoLongPressTimer = setTimeout(() => {
-        logoLongPressTriggered = true;
-        clearTimeout(logoClickTimer);
-        openEditModal();
-      }, 700);
+      logoLongPressTimer = setTimeout(() => { logoLongPressTriggered = true; clearTimeout(logoClickTimer); openEditModal(); }, 700);
     }
+    function cancelLogoLongPress() { clearTimeout(logoLongPressTimer); }
 
-    function cancelLogoLongPress() {
-      clearTimeout(logoLongPressTimer);
-    }
-
+    // أونلاين بالكامل: قراءة الإعدادات والباقات من GitHub فقط بدون localStorage
     function loadProfileFromStorage() {
-      try {
-        const savedProfile = localStorage.getItem(STORAGE_KEYS.profile);
-        if (savedProfile) {
-          const parsed = JSON.parse(savedProfile);
-          if (parsed && typeof parsed === 'object') {
-            currentProfile = { ...defaultProfile, ...parsed };
-          }
-        }
-      } catch (e) {}
-
-      try {
-        const savedPackages = localStorage.getItem(STORAGE_KEYS.packages);
-        if (savedPackages) {
-          const parsed = JSON.parse(savedPackages);
-          if (Array.isArray(parsed) && parsed.length > 0) packagesData = parsed;
-        }
-      } catch (e) {}
-
+      currentProfile = { ...defaultProfile };
+      packagesData = JSON.parse(JSON.stringify(defaultPackagesData));
       applyProfileToUI();
       updatePackageCounters();
       renderPackages();
@@ -1087,23 +787,16 @@
       const badgeEl = document.getElementById('avatarFallbackBadge');
       const activeLogo = (currentProfile.logoImage || ASSETS_CONFIG.logoImage).trim();
       if (isSafeUrl(activeLogo)) {
-        imgEl.src = activeLogo;
-        imgEl.classList.remove('hidden');
-        badgeEl.classList.add('hidden');
-        badgeEl.classList.remove('flex');
+        imgEl.src = activeLogo; imgEl.classList.remove('hidden');
+        badgeEl.classList.add('hidden'); badgeEl.classList.remove('flex');
       } else {
-        imgEl.classList.add('hidden');
-        badgeEl.classList.remove('hidden');
-        badgeEl.classList.add('flex');
+        imgEl.classList.add('hidden'); badgeEl.classList.remove('hidden'); badgeEl.classList.add('flex');
       }
 
       const qrImg = document.getElementById('whatsappBarcodeImgPreview');
       const qrDl = document.getElementById('whatsappBarcodeDownloadLink');
       const activeQr = (currentProfile.whatsappQrImage || ASSETS_CONFIG.whatsappQrImage).trim();
-      if (qrImg && isSafeUrl(activeQr)) {
-        qrImg.src = activeQr;
-        qrImg.style.display = 'block';
-      }
+      if (qrImg && isSafeUrl(activeQr)) { qrImg.src = activeQr; qrImg.style.display = 'block'; }
       if (qrDl && isSafeUrl(activeQr)) qrDl.href = activeQr;
 
       const cleanPhone = normalizeWaPhone(currentProfile.whatsapp || currentProfile.phone);
@@ -1116,28 +809,18 @@
         : (currentProfile.paymentMethod || 'فودافون كاش أو أي محفظة إلكترونية');
       document.getElementById('faqPaymentText').textContent = payText;
 
-      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        setOnlineSyncIndicator('synced', 'المزامنة الأونلاين متصلة بـ Google Sheets');
-      } else {
-        setOnlineSyncIndicator('idle', 'المزامنة الأونلاين: أضف رابط Google Sheets');
-      }
+      if ((currentProfile.sheetsWebhookUrl || '').trim()) setOnlineSyncIndicator('synced', 'المزامنة الأونلاين متصلة بـ Google Sheets');
+      else setOnlineSyncIndicator('idle', 'المزامنة الأونلاين: أضف رابط Google Sheets');
 
       updateSmartStatusIndicators();
     }
 
     function updateSmartStatusIndicators() {
-      const now = new Date();
-      const hour = now.getHours();
+      const hour = new Date().getHours();
       const mode = currentProfile.availabilityMode || 'auto';
       const startH = Number(currentProfile.startHour ?? 9);
       const endH = Number(currentProfile.endHour ?? 23);
-
-      const isOnline = mode === 'online'
-        ? true
-        : mode === 'offline'
-          ? false
-          : (startH <= endH ? (hour >= startH && hour < endH) : (hour >= startH || hour < endH));
-
+      const isOnline = mode === 'online' ? true : mode === 'offline' ? false : (startH <= endH ? (hour >= startH && hour < endH) : (hour >= startH || hour < endH));
       const dot = document.getElementById('availabilityDot');
       const label = document.getElementById('availabilityLabel');
       if (dot && label) {
@@ -1148,30 +831,15 @@
     }
 
     function updatePackageCounters() {
-      const counts = {
-        all: packagesData.length,
-        starter: packagesData.filter(p => p.tier === 'starter').length,
-        mid: packagesData.filter(p => p.tier === 'mid').length,
-        royal: packagesData.filter(p => p.tier === 'royal').length
-      };
-      document.getElementById('homePkgCount').textContent = counts.all;
-      document.getElementById('count-all').textContent = counts.all;
-      document.getElementById('count-starter').textContent = counts.starter;
-      document.getElementById('count-mid').textContent = counts.mid;
-      document.getElementById('count-royal').textContent = counts.royal;
+      document.getElementById('homePkgCount').textContent = packagesData.length;
+      document.getElementById('count-all').textContent = packagesData.length;
+      document.getElementById('count-starter').textContent = packagesData.filter(p => p.tier === 'starter').length;
+      document.getElementById('count-mid').textContent = packagesData.filter(p => p.tier === 'mid').length;
+      document.getElementById('count-royal').textContent = packagesData.filter(p => p.tier === 'royal').length;
     }
 
-    function extractQuotaNumber(quotaStr) {
-      const match = String(quotaStr || '').match(/(\d+(?:\.\d+)?)/);
-      return match ? Number(match[1]) : 0;
-    }
-
-    function formatGbCost(price, quotaStr) {
-      const gb = extractQuotaNumber(quotaStr);
-      const p = Number(price) || 0;
-      if (!gb || !p) return '';
-      return `~${(p / gb).toFixed(1)} ج.م / جيجا`;
-    }
+    function extractQuotaNumber(quotaStr) { const m = String(quotaStr || '').match(/(\d+(?:\.\d+)?)/); return m ? Number(m[1]) : 0; }
+    function formatGbCost(price, quotaStr) { const gb = extractQuotaNumber(quotaStr), p = Number(price) || 0; return (!gb || !p) ? '' : `~${(p / gb).toFixed(1)} ج.م / جيجا`; }
 
     function filterCategory(cat) {
       currentCategoryFilter = cat;
@@ -1187,14 +855,11 @@
     function getFilteredSortedPackages() {
       const query = (document.getElementById('packageSearchInput')?.value || '').trim().toLowerCase();
       const sortBy = document.getElementById('packageSortSelect')?.value || 'default';
-
       let list = packagesData.filter(pkg => {
         const matchesCat = currentCategoryFilter === 'all' || pkg.tier === currentCategoryFilter;
-        const matchesQuery = !query || [pkg.name, pkg.quota, pkg.minutes, pkg.badge, String(pkg.price)]
-          .some(v => String(v || '').toLowerCase().includes(query));
+        const matchesQuery = !query || [pkg.name, pkg.quota, pkg.minutes, pkg.badge, String(pkg.price)].some(v => String(v || '').toLowerCase().includes(query));
         return matchesCat && matchesQuery;
       });
-
       if (sortBy === 'price-asc') list = [...list].sort((a, b) => Number(a.price) - Number(b.price));
       if (sortBy === 'price-desc') list = [...list].sort((a, b) => Number(b.price) - Number(a.price));
       if (sortBy === 'quota-desc') list = [...list].sort((a, b) => extractQuotaNumber(b.quota) - extractQuotaNumber(a.quota));
@@ -1205,15 +870,9 @@
       const grid = document.getElementById('packagesGrid');
       const countEl = document.getElementById('packagesResultsCount');
       if (!grid) return;
-
       const list = getFilteredSortedPackages();
       if (countEl) countEl.textContent = `عرض ${list.length} من ${packagesData.length} باقة`;
-
-      if (list.length === 0) {
-        grid.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.03] rounded-2xl border border-white/10">لا توجد باقات مطابقة للبحث الحالي.</div>`;
-        return;
-      }
-
+      if (list.length === 0) { grid.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.03] rounded-2xl border border-white/10">لا توجد باقات مطابقة للبحث الحالي.</div>`; return; }
       grid.innerHTML = list.map(pkg => {
         const gbCost = formatGbCost(pkg.price, pkg.quota);
         return `
@@ -1229,10 +888,7 @@
                 <div><i class="fa-solid fa-phone-volume text-goldPrimary ml-1.5"></i>الدقائق: <strong class="text-white">${escapeHtmlAttr(pkg.minutes)}</strong></div>
               </div>
             </div>
-            <button type="button" onclick="orderPackageOnWhatsapp('${pkg.id}')" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer">
-              <i class="fa-brands fa-whatsapp text-sm"></i>
-              <span>اطلب الباقة الآن</span>
-            </button>
+            <button type="button" onclick="orderPackageOnWhatsapp('${pkg.id}')" class="gold-btn w-full py-2.5 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer"><i class="fa-brands fa-whatsapp text-sm"></i><span>اطلب الباقة الآن</span></button>
           </div>
         `;
       }).join('');
@@ -1243,9 +899,7 @@
       if (!pkg) return;
       const cleanPhone = normalizeWaPhone(currentProfile.whatsapp || currentProfile.phone);
       const targetLine = (document.getElementById('orderTargetLineInput')?.value || '').trim();
-      const lines = [
-        `مرحباً ${currentProfile.name}، أرغب في الاشتراك وتفعيل (${pkg.name}) بسعر (${pkg.price} ج.م) — ${pkg.quota} و${pkg.minutes}.`
-      ];
+      const lines = [`مرحباً ${currentProfile.name}، أرغب في الاشتراك وتفعيل (${pkg.name}) بسعر (${pkg.price} ج.م) — ${pkg.quota} و${pkg.minutes}.`];
       if (targetLine) lines.push(`رقم التفعيل: ${targetLine}`);
       const text = lines.join('\n');
       copyTextSafe(text, 'تم نسخ نص الطلب وجاري فتح واتساب', true);
@@ -1253,101 +907,48 @@
     }
 
     function openQrModal() {
-      const modal = document.getElementById('qrModal');
-      const container = document.getElementById('modalQrContainer');
+      const modal = document.getElementById('qrModal'), container = document.getElementById('modalQrContainer');
       if (!modal || !container) return;
-
       container.innerHTML = '';
-      if (typeof QRCode !== 'undefined') {
-        new QRCode(container, {
-          text: window.location.href,
-          width: 144,
-          height: 144,
-          colorDark: '#220A3A',
-          colorLight: '#ffffff'
-        });
-      }
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      if (typeof QRCode !== 'undefined') new QRCode(container, { text: window.location.href, width: 144, height: 144, colorDark: '#220A3A', colorLight: '#ffffff' });
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
-
-    function closeQrModal() {
-      const modal = document.getElementById('qrModal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function closeQrModal() { const modal = document.getElementById('qrModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
 
     function updateAdvisorRecommendation() {
       const usage = document.getElementById('advisorUsageSelect')?.value || 'social';
       const budget = document.getElementById('advisorBudgetSelect')?.value || 'medium';
       const priority = document.getElementById('advisorPrioritySelect')?.value || 'value';
-
       let chosen = packagesData.find(p => p.id === 'pkg-570') || packagesData[0];
-      if (budget === 'low' || usage === 'chat') {
-        chosen = packagesData.find(p => p.id === 'pkg-315') || packagesData.find(p => p.tier === 'starter') || chosen;
-      } else if (budget === 'high' || usage === 'heavy') {
-        chosen = priority === 'calls'
-          ? (packagesData.find(p => p.id === 'pkg-880') || packagesData.find(p => p.tier === 'royal') || chosen)
-          : (packagesData.find(p => p.id === 'pkg-980') || packagesData.find(p => p.tier === 'royal') || chosen);
-      } else {
-        chosen = priority === 'data'
-          ? (packagesData.find(p => p.id === 'pkg-640') || packagesData.find(p => p.tier === 'mid') || chosen)
-          : (packagesData.find(p => p.id === 'pkg-570') || packagesData.find(p => p.tier === 'mid') || chosen);
-      }
-
+      if (budget === 'low' || usage === 'chat') chosen = packagesData.find(p => p.id === 'pkg-315') || packagesData.find(p => p.tier === 'starter') || chosen;
+      else if (budget === 'high' || usage === 'heavy') chosen = priority === 'calls' ? (packagesData.find(p => p.id === 'pkg-880') || packagesData.find(p => p.tier === 'royal') || chosen) : (packagesData.find(p => p.id === 'pkg-980') || packagesData.find(p => p.tier === 'royal') || chosen);
+      else chosen = priority === 'data' ? (packagesData.find(p => p.id === 'pkg-640') || packagesData.find(p => p.tier === 'mid') || chosen) : (packagesData.find(p => p.id === 'pkg-570') || packagesData.find(p => p.tier === 'mid') || chosen);
       if (!chosen) return;
       const priorityLabel = priority === 'data' ? 'أولوية الإنترنت' : priority === 'calls' ? 'أولوية الدقائق' : 'توازن السعر والمزايا';
       document.getElementById('advisorPkgName').textContent = chosen.name;
       document.getElementById('advisorPkgSpecs').textContent = `${chosen.quota} • ${chosen.minutes}`;
       document.getElementById('advisorPkgReason').textContent = `مناسبة لاختيارك (${priorityLabel}) وسهلة التفعيل والمتابعة.`;
       document.getElementById('advisorPkgPrice').textContent = `${Number(chosen.price)} ج.م`;
-
       const orderBtn = document.getElementById('advisorOrderBtn');
-      if (orderBtn) {
-        orderBtn.onclick = () => orderPackageOnWhatsapp(chosen.id);
-      }
+      if (orderBtn) orderBtn.onclick = () => orderPackageOnWhatsapp(chosen.id);
     }
 
-    function copyPhoneNumber() {
-      const cleanPhone = normalizeWaPhone(currentProfile.whatsapp || currentProfile.phone);
-      copyTextSafe(cleanPhone, 'تم نسخ رقم التواصل');
-    }
-
-    function copyPaymentNumber() {
-      const payNum = (currentProfile.paymentNumber || currentProfile.phone || '').trim();
-      copyTextSafe(payNum, 'تم نسخ رقم المحفظة');
-    }
-
+    function copyPhoneNumber() { copyTextSafe(normalizeWaPhone(currentProfile.whatsapp || currentProfile.phone), 'تم نسخ رقم التواصل'); }
+    function copyPaymentNumber() { copyTextSafe((currentProfile.paymentNumber || currentProfile.phone || '').trim(), 'تم نسخ رقم المحفظة'); }
     function shareDigitalCard() {
       const url = window.location.href;
-      if (navigator.share) {
-        navigator.share({ title: currentProfile.name, text: currentProfile.bio, url }).catch(() => copyTextSafe(url, 'تم نسخ الرابط'));
-      } else {
-        copyTextSafe(url, 'تم نسخ الرابط');
-      }
+      if (navigator.share) navigator.share({ title: currentProfile.name, text: currentProfile.bio, url }).catch(() => copyTextSafe(url, 'تم نسخ الرابط'));
+      else copyTextSafe(url, 'تم نسخ الرابط');
     }
 
     function copyTextSafe(text, successMsg = 'تم النسخ', silentToast = false) {
       const str = String(text ?? '');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(str).then(() => {
-          if (!silentToast) showToast(successMsg);
-        }).catch(() => fallbackCopy(str, successMsg, silentToast));
-      } else {
-        fallbackCopy(str, successMsg, silentToast);
-      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(str).then(() => { if (!silentToast) showToast(successMsg); }).catch(() => fallbackCopy(str, successMsg, silentToast));
+      else fallbackCopy(str, successMsg, silentToast);
     }
-
     function fallbackCopy(str, successMsg, silentToast) {
-      const ta = document.createElement('textarea');
-      ta.value = str;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
+      const ta = document.createElement('textarea'); ta.value = str; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(ta);
       if (!silentToast) showToast(successMsg);
     }
 
@@ -1355,34 +956,17 @@
       const banner = document.getElementById('adminDueAlertBanner');
       if (!banner) return;
       const dueList = subscribersData.filter(s => getRemainingDays(s.renewalDate) === 1);
-      if (dueList.length === 0) {
-        banner.classList.add('hidden');
-        banner.innerHTML = '';
-        return;
-      }
+      if (dueList.length === 0) { banner.classList.add('hidden'); banner.innerHTML = ''; return; }
       banner.classList.remove('hidden');
-      banner.innerHTML = `
-        <span class="font-black text-amber-200">
-          <i class="fa-solid fa-bell ml-1.5"></i>
-          تنبيه: يوجد (${dueList.length}) مشترك متبقي لهم يوم واحد على التجديد!
-        </span>
-        <button type="button" onclick="switchAdminTab('subscribers'); document.getElementById('subscriberDueOnlyCheckbox').checked = true; renderSubscribersList();" class="px-3 py-1 rounded-xl bg-amber-400 text-obsidian font-black text-[11px] cursor-pointer">
-          عرض المستحقين الآن
-        </button>
-      `;
+      banner.innerHTML = `<span class="font-black text-amber-200"><i class="fa-solid fa-bell ml-1.5"></i>تنبيه: يوجد (${dueList.length}) مشترك متبقي لهم يوم واحد على التجديد!</span><button type="button" onclick="switchAdminTab('subscribers'); document.getElementById('subscriberDueOnlyCheckbox').checked = true; renderSubscribersList();" class="px-3 py-1 rounded-xl bg-amber-400 text-obsidian font-black text-[11px] cursor-pointer">عرض المستحقين الآن</button>`;
     }
 
     function openEditModal() {
       if (!isAdminAuthenticated) {
         const authModal = document.getElementById('adminAuthModal');
-        if (authModal) {
-          document.getElementById('adminPasswordInput').value = '';
-          authModal.classList.remove('hidden');
-          authModal.classList.add('flex');
-        }
+        if (authModal) { document.getElementById('adminPasswordInput').value = ''; authModal.classList.remove('hidden'); authModal.classList.add('flex'); }
         return;
       }
-
       document.getElementById('inputName').value = currentProfile.name;
       document.getElementById('inputTitle').value = currentProfile.title;
       document.getElementById('inputPhone').value = currentProfile.phone;
@@ -1397,55 +981,30 @@
       document.getElementById('inputReminderTemplate').value = currentProfile.reminderTemplate || REMINDER_TEMPLATES.default;
       document.getElementById('inputBio').value = currentProfile.bio;
       updateAdminLogoPreviewFromInput();
-
       renderAdminPackagesEditor();
       renderSubscribersList();
       refreshAdminDueAlertBanner();
       switchAdminTab('profile');
-
       const modal = document.getElementById('editModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
     }
 
-    function closeEditModal() {
-      const modal = document.getElementById('editModal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function closeAdminAuthModal() {
-      const modal = document.getElementById('adminAuthModal');
-      if (!modal) return;
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
+    function closeEditModal() { const modal = document.getElementById('editModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
+    function closeAdminAuthModal() { const modal = document.getElementById('adminAuthModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); } }
 
     function verifyAdminPassword(e) {
       e.preventDefault();
-      const inputVal = document.getElementById('adminPasswordInput').value.trim();
-      const expected = String(currentProfile.adminPassword || CONFIG_DATA.adminPassword);
-      if (inputVal === expected) {
-        isAdminAuthenticated = true;
-        closeAdminAuthModal();
-        openEditModal();
-      } else {
-        showToast('كلمة المرور غير صحيحة');
-      }
+      if (document.getElementById('adminPasswordInput').value.trim() === String(currentProfile.adminPassword || CONFIG_DATA.adminPassword)) {
+        isAdminAuthenticated = true; closeAdminAuthModal(); openEditModal();
+      } else showToast('كلمة المرور غير صحيحة');
     }
 
     function switchAdminTab(tab) {
-      const tabs = ['profile', 'packages', 'subscribers'];
-      tabs.forEach(t => {
+      ['profile', 'packages', 'subscribers'].forEach(t => {
         const panel = document.getElementById(`admin${t.charAt(0).toUpperCase() + t.slice(1)}Panel`);
         const btn = document.getElementById(`adminTabBtn-${t}`);
         if (panel) panel.classList.toggle('hidden', t !== tab);
-        if (btn) {
-          btn.className = t === tab
-            ? 'py-2.5 px-3 rounded-xl bg-goldPrimary text-obsidian cursor-pointer'
-            : 'py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer';
-        }
+        if (btn) btn.className = t === tab ? 'py-2.5 px-3 rounded-xl bg-goldPrimary text-obsidian cursor-pointer' : 'py-2.5 px-3 rounded-xl bg-white/10 text-slate-200 cursor-pointer';
       });
     }
 
@@ -1457,8 +1016,7 @@
         ...currentProfile,
         name: document.getElementById('inputName').value.trim() || defaultProfile.name,
         title: document.getElementById('inputTitle').value.trim() || defaultProfile.title,
-        phone: cleanedPhone,
-        whatsapp: cleanedPhone,
+        phone: cleanedPhone, whatsapp: cleanedPhone,
         paymentMethod: document.getElementById('inputPaymentMethod').value.trim(),
         paymentNumber: document.getElementById('inputPaymentNumber').value.trim(),
         sheetsWebhookUrl: document.getElementById('inputSheetsWebhookUrl').value.trim(),
@@ -1470,56 +1028,33 @@
         reminderTemplate: document.getElementById('inputReminderTemplate').value.trim() || REMINDER_TEMPLATES.default,
         bio: document.getElementById('inputBio').value.trim() || defaultProfile.bio
       };
-
-      try {
-        localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(currentProfile));
-      } catch (err) {}
-
-      applyProfileToUI();
-      renderPackages();
-      updateAdvisorRecommendation();
-      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        syncAllToGoogleSheets(true);
-      }
+      applyProfileToUI(); renderPackages(); updateAdvisorRecommendation();
+      if ((currentProfile.sheetsWebhookUrl || '').trim()) syncAllToGoogleSheets(true);
       closeEditModal();
-      showToast('تم حفظ الإعدادات وتحديث اللوجو');
+      showToast('تم التطبيق للجلسة — للتثبيت لكل الأجهزة عدّل GitHub');
     }
 
     function resetDefaultSettings() {
       currentProfile = { ...defaultProfile };
       packagesData = JSON.parse(JSON.stringify(defaultPackagesData));
-      try {
-        localStorage.removeItem(STORAGE_KEYS.profile);
-        localStorage.removeItem(STORAGE_KEYS.packages);
-      } catch (err) {}
-
-      applyProfileToUI();
-      updatePackageCounters();
-      renderPackages();
-      updateAdvisorRecommendation();
-      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        syncAllToGoogleSheets(false);
-      }
+      applyProfileToUI(); updatePackageCounters(); renderPackages(); updateAdvisorRecommendation();
+      if ((currentProfile.sheetsWebhookUrl || '').trim()) syncAllToGoogleSheets(false);
       closeEditModal();
-      showToast('تمت استعادة البيانات الافتراضية');
+      showToast('تمت إعادة تحميل إعدادات GitHub');
     }
 
     function renderAdminPackagesEditor() {
       const container = document.getElementById('adminPackagesList');
       if (!container) return;
-
       container.innerHTML = packagesData.map((pkg, idx) => `
         <div class="p-3 rounded-2xl bg-obsidian/80 border border-white/10 space-y-2 text-xs">
           <div class="flex items-center justify-between gap-2">
             <span class="font-extrabold text-goldLight">باقة #${idx + 1}</span>
-            <button type="button" onclick="removePackageRow(${idx})" class="text-rose-400 hover:text-rose-300 text-xs font-bold flex items-center gap-1 cursor-pointer">
-              <i class="fa-solid fa-trash"></i>
-              <span>حذف</span>
-            </button>
+            <button type="button" onclick="removePackageRow(${idx})" class="text-rose-400 hover:text-rose-300 text-xs font-bold flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-trash"></i><span>حذف</span></button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" data-pkg-field="name" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.name)}" placeholder="اسم الباقة" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
-            <input type="number" data-pkg-field="price" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.price)}" placeholder="السعر (ج.م)" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
+            <input type="text" data-pkg-field="name" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.name)}" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
+            <input type="number" data-pkg-field="price" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.price)}" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
             <select data-pkg-field="tier" data-pkg-idx="${idx}" class="rounded-lg bg-[#160D2B] border border-white/10 px-2.5 py-1.5 text-white outline-none">
               <option value="starter" ${pkg.tier === 'starter' ? 'selected' : ''}>التوفير</option>
               <option value="mid" ${pkg.tier === 'mid' ? 'selected' : ''}>المتوسطة</option>
@@ -1527,9 +1062,9 @@
             </select>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <input type="text" data-pkg-field="quota" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.quota)}" placeholder="الإنترنت" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
-            <input type="text" data-pkg-field="minutes" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.minutes)}" placeholder="الدقائق" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
-            <input type="text" data-pkg-field="badge" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.badge || '')}" placeholder="شارة مميزة" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
+            <input type="text" data-pkg-field="quota" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.quota)}" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
+            <input type="text" data-pkg-field="minutes" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.minutes)}" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
+            <input type="text" data-pkg-field="badge" data-pkg-idx="${idx}" value="${escapeHtmlAttr(pkg.badge || '')}" class="rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-white outline-none" />
           </div>
           <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer pt-0.5">
             <input type="checkbox" data-pkg-field="highlight" data-pkg-idx="${idx}" ${pkg.highlight ? 'checked' : ''} class="accent-amber-400 rounded" />
@@ -1539,201 +1074,80 @@
       `).join('');
     }
 
-    function escapeHtmlAttr(val) {
-      return String(val ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    function addNewPackageRow() {
-      collectAdminPackagesFromInputs();
-      packagesData.push({
-        id: 'pkg-' + Date.now(),
-        tier: 'mid',
-        name: 'باقة جديدة',
-        price: 500,
-        minutes: '1500 دقيقة',
-        quota: '40 جيجا',
-        badge: 'عرض خاص',
-        highlight: false
-      });
-      renderAdminPackagesEditor();
-    }
-
-    function removePackageRow(idx) {
-      collectAdminPackagesFromInputs();
-      if (packagesData.length <= 1) {
-        showToast('يجب الإبقاء على باقة واحدة على الأقل');
-        return;
-      }
-      packagesData.splice(idx, 1);
-      renderAdminPackagesEditor();
-    }
-
+    function escapeHtmlAttr(val) { return String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function addNewPackageRow() { collectAdminPackagesFromInputs(); packagesData.push({ id: 'pkg-' + Date.now(), tier: 'mid', name: 'باقة جديدة', price: 500, minutes: '1500 دقيقة', quota: '40 جيجا', badge: 'عرض خاص', highlight: false }); renderAdminPackagesEditor(); }
+    function removePackageRow(idx) { collectAdminPackagesFromInputs(); if (packagesData.length <= 1) { showToast('يجب الإبقاء على باقة واحدة على الأقل'); return; } packagesData.splice(idx, 1); renderAdminPackagesEditor(); }
     function collectAdminPackagesFromInputs() {
-      const container = document.getElementById('adminPackagesList');
-      if (!container) return;
-
-      container.querySelectorAll('[data-pkg-idx]').forEach(el => {
-        const idx = Number(el.getAttribute('data-pkg-idx'));
-        const field = el.getAttribute('data-pkg-field');
+      document.getElementById('adminPackagesList')?.querySelectorAll('[data-pkg-idx]').forEach(el => {
+        const idx = Number(el.getAttribute('data-pkg-idx')), field = el.getAttribute('data-pkg-field');
         if (!packagesData[idx] || !field) return;
-
-        if (field === 'highlight') {
-          packagesData[idx][field] = Boolean(el.checked);
-        } else if (field === 'price') {
-          packagesData[idx][field] = Number(el.value) || 0;
-        } else {
-          packagesData[idx][field] = el.value.trim();
-        }
+        packagesData[idx][field] = field === 'highlight' ? Boolean(el.checked) : field === 'price' ? (Number(el.value) || 0) : el.value.trim();
       });
     }
-
     function savePackagesFromAdmin() {
       collectAdminPackagesFromInputs();
-      try {
-        localStorage.setItem(STORAGE_KEYS.packages, JSON.stringify(packagesData));
-      } catch (err) {}
-      updatePackageCounters();
-      renderPackages();
-      updateAdvisorRecommendation();
-      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        syncAllToGoogleSheets(true);
-      } else {
-        showToast('تم حفظ وتحديث جميع الباقات');
-      }
+      updatePackageCounters(); renderPackages(); updateAdvisorRecommendation();
+      showToast('تم التطبيق للجلسة — للتثبيت لكل الأجهزة عدّل GitHub');
     }
 
-    function getTodayDateStrCairo() {
-      try {
-        return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
-      } catch (e) {
-        return new Date().toISOString().slice(0, 10);
-      }
-    }
-
+    function getTodayDateStrCairo() { try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); } catch (e) { return new Date().toISOString().slice(0, 10); } }
     function normalizeDateStr(val) {
       if (!val) return '';
-      if (val instanceof Date && !isNaN(val.getTime())) {
-        try {
-          return val.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' });
-        } catch (e) {
-          return val.toISOString().slice(0, 10);
-        }
-      }
-      const str = String(val).trim();
-      const match = str.match(/(\d{4}-\d{2}-\d{2})/);
-      return match ? match[1] : str.slice(0, 10);
+      if (val instanceof Date && !isNaN(val.getTime())) { try { return val.toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' }); } catch (e) { return val.toISOString().slice(0, 10); } }
+      const m = String(val).trim().match(/(\d{4}-\d{2}-\d{2})/);
+      return m ? m[1] : String(val).trim().slice(0, 10);
     }
-
     function getNextCycleDateFrom(baseDateStr) {
-      const cleanBase = normalizeDateStr(baseDateStr);
-      const parts = cleanBase.split('-').map(Number);
-      const baseDate = (parts.length === 3 && !parts.some(isNaN))
-        ? new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0))
-        : new Date();
+      const parts = normalizeDateStr(baseDateStr).split('-').map(Number);
+      const baseDate = (parts.length === 3 && !parts.some(isNaN)) ? new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12, 0, 0)) : new Date();
       baseDate.setUTCDate(baseDate.getUTCDate() + 30);
       return baseDate.toISOString().slice(0, 10);
     }
 
     function buildActivationConfirmationMessage(sub) {
-      return [
-        `تم تفعيل باقتك الشهرية بنجاح يا ${sub.name} ✅`,
-        `• الرقم: ${sub.phone}`,
-        `• الباقة: ${sub.pkg}`,
-        `• تاريخ التجديد القادم: ${sub.renewalDate}`,
-        `شكراً لثقتك في ${currentProfile.name || defaultProfile.name}.`
-      ].join('\n');
+      return [`تم تفعيل باقتك الشهرية بنجاح يا ${sub.name} ✅`, `• الرقم: ${sub.phone}`, `• الباقة: ${sub.pkg}`, `• تاريخ التجديد القادم: ${sub.renewalDate}`, `شكراً لثقتك في ${currentProfile.name || defaultProfile.name}.`].join('\n');
     }
 
     function confirmMonthlyPackageActivation(id, sendWa = true) {
       const sub = subscribersData.find(item => item.id === id);
       if (!sub) return;
-
       const activatedAt = getTodayDateStrCairo();
       const nextRenewal = getNextCycleDateFrom(sub.renewalDate || activatedAt);
-
-      sub.lastActivatedAt = activatedAt;
-      sub.activationStatus = 'active';
-      sub.renewalDate = nextRenewal;
-
-      saveSubscribers(true);
-      renderSubscribersList();
-      refreshAdminDueAlertBanner();
-
+      sub.lastActivatedAt = activatedAt; sub.activationStatus = 'active'; sub.renewalDate = nextRenewal;
+      saveSubscribers(true); renderSubscribersList(); refreshAdminDueAlertBanner();
       const msg = buildActivationConfirmationMessage(sub);
       copyTextSafe(msg, `تم تأكيد تفعيل باقة ${sub.name} وتحديث التجديد لـ ${nextRenewal}`, !sendWa);
-
-      if (sendWa) {
-        const cleanPhone = normalizeWaPhone(sub.phone);
-        window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-      } else {
-        showToast(`تم تسجيل تفعيل باقة ${sub.name} (${nextRenewal})`);
-      }
+      if (sendWa) window.open(`https://wa.me/${normalizeWaPhone(sub.phone)}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      else showToast(`تم تسجيل تفعيل باقة ${sub.name} (${nextRenewal})`);
     }
 
+    // أونلاين بالكامل: سحب المشتركين من Google Sheets فقط إلى الذاكرة
     function loadSubscribers() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEYS.subscribers);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          subscribersData = Array.isArray(parsed) ? parsed : [];
-        } else {
-          subscribersData = [];
-        }
-      } catch (e) {
-        subscribersData = [];
-      }
+      subscribersData = [];
       renderSubscribersList();
-      if ((currentProfile.sheetsWebhookUrl || '').trim()) {
-        fetchAllFromGoogleSheets(false);
-      }
+      if ((currentProfile.sheetsWebhookUrl || '').trim()) fetchAllFromGoogleSheets(false);
     }
 
     function saveSubscribers(autoSync = true) {
-      try {
-        localStorage.setItem(STORAGE_KEYS.subscribers, JSON.stringify(subscribersData));
-      } catch (e) {}
-
-      if (autoSync && (currentProfile.sheetsWebhookUrl || '').trim()) {
-        syncAllToGoogleSheets(false);
-      }
+      if (autoSync && (currentProfile.sheetsWebhookUrl || '').trim()) syncAllToGoogleSheets(false);
     }
 
     function fetchAllFromGoogleSheets(notifyUser = true) {
       const url = (currentProfile.sheetsWebhookUrl || '').trim();
-      if (!url || !isSafeUrl(url)) {
-        setOnlineSyncIndicator('idle', 'أضف رابط Google Apps Script أولاً');
-        if (notifyUser) showToast('أضف رابط Google Apps Script أولاً');
-        return;
-      }
-
+      if (!url || !isSafeUrl(url)) { setOnlineSyncIndicator('idle', 'أضف رابط Google Apps Script أولاً'); if (notifyUser) showToast('أضف رابط Google Apps Script أولاً'); return; }
       const fetchUrl = url + (url.includes('?') ? '&' : '?') + 't=' + Date.now();
       setOnlineSyncIndicator('syncing', 'جاري السحب والمزامنة من Google Sheets...');
-
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 12000);
 
       fetch(fetchUrl, { method: 'GET', redirect: 'follow', signal: controller.signal })
-        .then(async (res) => {
+        .then(async res => {
           clearTimeout(timeoutId);
           const rawText = await res.text();
           if (!res.ok) throw new Error(`استجابة HTTP ${res.status}`);
-
           let data;
-          try {
-            data = JSON.parse(rawText);
-          } catch (e) {
-            const snippet = rawText.replace(/\s+/g, ' ').trim().slice(0, 70);
-            throw new Error(`الرد ليس JSON (${snippet || 'فارغ'})`);
-          }
-
-          if (!data || data.ok !== true || !Array.isArray(data.subscribers)) {
-            const detail = data && data.error ? data.error : 'توقع { ok: true, subscribers }';
-            throw new Error(`صيغة رد غير مطابقة (${detail})`);
-          }
+          try { data = JSON.parse(rawText); } catch (e) { throw new Error('الرد ليس JSON'); }
+          if (!data || data.ok !== true || !Array.isArray(data.subscribers)) throw new Error(data?.error || 'توقع { ok: true, subscribers }');
           return data;
         })
         .then(data => {
@@ -1749,41 +1163,11 @@
             proofUrl: String(item.proofUrl || '').trim(),
             proofAmount: Number(item.proofAmount) || 0
           })).filter(s => s.name && s.phone);
-
-          try {
-            localStorage.setItem(STORAGE_KEYS.subscribers, JSON.stringify(subscribersData));
-          } catch (e) {}
-
-          if (data.profile && typeof data.profile === 'object') {
-            currentProfile = {
-              ...defaultProfile,
-              ...currentProfile,
-              ...data.profile,
-              adminPassword: currentProfile.adminPassword || CONFIG_DATA.adminPassword,
-              sheetsWebhookUrl: url
-            };
-            try {
-              localStorage.setItem(STORAGE_KEYS.profile, JSON.stringify(currentProfile));
-            } catch (e) {}
-            applyProfileToUI();
-          }
-
-          if (Array.isArray(data.packages) && data.packages.length > 0) {
-            packagesData = data.packages;
-            try {
-              localStorage.setItem(STORAGE_KEYS.packages, JSON.stringify(packagesData));
-            } catch (e) {}
-            updatePackageCounters();
-            renderPackages();
-            updateAdvisorRecommendation();
-          }
-
-          renderSubscribersList();
-          refreshAdminDueAlertBanner();
+          renderSubscribersList(); refreshAdminDueAlertBanner();
           setOnlineSyncIndicator('synced', `تمت المزامنة (${subscribersData.length} مشترك)`);
-          if (notifyUser) showToast(`تم سحب ومزامنة البيانات (${subscribersData.length} مشترك)`);
+          if (notifyUser) showToast(`تم سحب المشتركين (${subscribersData.length})`);
         })
-        .catch((err) => {
+        .catch(err => {
           clearTimeout(timeoutId);
           const reason = err?.name === 'AbortError' ? 'انتهت مهلة الاتصال' : (err?.message || 'تعذر الاتصال بالرابط');
           setOnlineSyncIndicator('error', `تعذر السحب: ${reason}`);
@@ -1793,85 +1177,49 @@
 
     function syncAllToGoogleSheets(notifyUser = true) {
       const url = (currentProfile.sheetsWebhookUrl || '').trim();
-      if (!url || !isSafeUrl(url)) {
-        if (notifyUser) showToast('أضف رابط Google Apps Script أولاً من تبويب الإعدادات والمزامنة');
-        return;
-      }
-
+      if (!url || !isSafeUrl(url)) { if (notifyUser) showToast('أضف رابط Google Apps Script أولاً'); return; }
       const safeProfile = { ...currentProfile };
-      delete safeProfile.sheetsWebhookUrl;
-      delete safeProfile.adminPassword;
-
+      delete safeProfile.sheetsWebhookUrl; delete safeProfile.adminPassword;
       setOnlineSyncIndicator('syncing', 'جاري حفظ ومزامنة البيانات أونلاين...');
       fetch(url, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
-          action: 'sync_all',
-          syncedAt: new Date().toISOString(),
-          brand: currentProfile.name,
-          profile: safeProfile,
-          packages: packagesData,
-          subscribers: subscribersData.map(sub => ({
-            ...sub,
-            renewalDate: normalizeDateStr(sub.renewalDate),
-            lastActivatedAt: normalizeDateStr(sub.lastActivatedAt),
-            daysLeft: getRemainingDays(sub.renewalDate),
-            reminderMessage: buildReminderMessage(sub)
-          }))
+          action: 'sync_all', syncedAt: new Date().toISOString(), brand: currentProfile.name,
+          profile: safeProfile, packages: packagesData,
+          subscribers: subscribersData.map(sub => ({ ...sub, renewalDate: normalizeDateStr(sub.renewalDate), lastActivatedAt: normalizeDateStr(sub.lastActivatedAt), daysLeft: getRemainingDays(sub.renewalDate), reminderMessage: buildReminderMessage(sub) }))
         })
-      }).then(() => {
-        setOnlineSyncIndicator('synced', `تمت المزامنة (${subscribersData.length} مشترك)`);
-        if (notifyUser) showToast(`تمت مزامنة البيانات (${subscribersData.length} مشترك)`);
-      }).catch(() => {
-        setOnlineSyncIndicator('error', 'فشل الإرسال إلى Google Sheets');
-        if (notifyUser) showToast('تعذر الاتصال برابط Google Sheets');
-      });
+      }).then(() => { setOnlineSyncIndicator('synced', `تمت المزامنة (${subscribersData.length} مشترك)`); if (notifyUser) showToast(`تمت مزامنة البيانات (${subscribersData.length} مشترك)`); })
+        .catch(() => { setOnlineSyncIndicator('error', 'فشل الإرسال إلى Google Sheets'); if (notifyUser) showToast('تعذر الاتصال برابط Google Sheets'); });
     }
 
     function getRemainingDays(dateStr) {
       const cleanDate = normalizeDateStr(dateStr);
       if (!cleanDate) return null;
-      const todayParts = getTodayDateStrCairo().split('-').map(Number);
-      const targetParts = cleanDate.split('-').map(Number);
-      if (todayParts.length !== 3 || targetParts.length !== 3 || [...todayParts, ...targetParts].some(isNaN)) return null;
-      const todayUtc = Date.UTC(todayParts[0], todayParts[1] - 1, todayParts[2]);
-      const targetUtc = Date.UTC(targetParts[0], targetParts[1] - 1, targetParts[2]);
-      return Math.round((targetUtc - todayUtc) / (1000 * 60 * 60 * 24));
+      const t = getTodayDateStrCairo().split('-').map(Number), g = cleanDate.split('-').map(Number);
+      if (t.length !== 3 || g.length !== 3 || [...t, ...g].some(isNaN)) return null;
+      return Math.round((Date.UTC(g[0], g[1] - 1, g[2]) - Date.UTC(t[0], t[1] - 1, t[2])) / 86400000);
     }
 
     function buildReminderMessage(sub) {
-      const brandName = currentProfile.name || defaultProfile.name;
-      const payMethod = currentProfile.paymentMethod || defaultProfile.paymentMethod;
-      const payNum = currentProfile.paymentNumber || '';
-      const paymentText = payNum ? `${payMethod}: ${payNum}` : payMethod;
-      const template = currentProfile.reminderTemplate || REMINDER_TEMPLATES.default;
-
-      return template
-        .replace(/\{name\}/g, sub.name || '')
-        .replace(/\{phone\}/g, sub.phone || '')
-        .replace(/\{package\}/g, sub.pkg || '')
-        .replace(/\{date\}/g, normalizeDateStr(sub.renewalDate) || '')
-        .replace(/\{payment\}/g, paymentText)
-        .replace(/\{brand\}/g, brandName);
+      const payText = currentProfile.paymentNumber ? `${currentProfile.paymentMethod || defaultProfile.paymentMethod}: ${currentProfile.paymentNumber}` : (currentProfile.paymentMethod || defaultProfile.paymentMethod);
+      return (currentProfile.reminderTemplate || REMINDER_TEMPLATES.default)
+        .replace(/\{name\}/g, sub.name || '').replace(/\{phone\}/g, sub.phone || '').replace(/\{package\}/g, sub.pkg || '')
+        .replace(/\{date\}/g, normalizeDateStr(sub.renewalDate) || '').replace(/\{payment\}/g, payText).replace(/\{brand\}/g, currentProfile.name || defaultProfile.name);
     }
 
     function normalizeWaPhone(rawPhone) {
       const digits = String(rawPhone || '').replace(/[^0-9]/g, '');
-      if (!digits) return '';
-      return digits.startsWith('20') ? digits : ('20' + digits.replace(/^0+/, ''));
+      return !digits ? '' : (digits.startsWith('20') ? digits : ('20' + digits.replace(/^0+/, '')));
     }
 
     function resetSubscriberFilters() {
-      const searchEl = document.getElementById('subscriberSearchInput');
-      const dueEl = document.getElementById('subscriberDueOnlyCheckbox');
-      const actEl = document.getElementById('subscriberActivatedTodayCheckbox');
-      const sortEl = document.getElementById('subscriberSortSelect');
-      if (searchEl) searchEl.value = '';
-      if (dueEl) dueEl.checked = false;
-      if (actEl) actEl.checked = false;
-      if (sortEl) sortEl.value = 'due-asc';
+      ['subscriberSearchInput', 'subscriberDueOnlyCheckbox', 'subscriberActivatedTodayCheckbox', 'subscriberSortSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (el.type === 'checkbox') el.checked = false;
+        else if (el.tagName === 'SELECT') el.value = 'due-asc';
+        else el.value = '';
+      });
       renderSubscribersList();
     }
 
@@ -1881,204 +1229,85 @@
       const phone = document.getElementById('subPhoneInput').value.trim().replace(/[^0-9]/g, '');
       const pkg = document.getElementById('subPackageInput').value.trim();
       const renewalDate = normalizeDateStr(document.getElementById('subRenewalDateInput').value);
-
       if (!name || !phone || !pkg || !renewalDate) return;
-
-      subscribersData.push({
-        id: 'sub-' + Date.now(),
-        name,
-        phone,
-        pkg,
-        renewalDate,
-        lastActivatedAt: '',
-        activationStatus: 'pending',
-        confirmationStatus: 'pending',
-        proofUrl: '',
-        proofAmount: 0
-      });
-      saveSubscribers(true);
-      renderSubscribersList();
-      refreshAdminDueAlertBanner();
-      e.target.reset();
-      showToast('تمت إضافة المشترك ومزامنته');
+      subscribersData.push({ id: 'sub-' + Date.now(), name, phone, pkg, renewalDate, lastActivatedAt: '', activationStatus: 'pending', confirmationStatus: 'pending', proofUrl: '', proofAmount: 0 });
+      saveSubscribers(true); renderSubscribersList(); refreshAdminDueAlertBanner(); e.target.reset();
+      showToast('تمت إضافة المشترك ومزامنته أونلاين');
     }
 
-    function deleteSubscriberItem(id) {
-      subscribersData = subscribersData.filter(item => item.id !== id);
-      saveSubscribers(true);
-      renderSubscribersList();
-      refreshAdminDueAlertBanner();
-      showToast('تم حذف المشترك');
-    }
-
-    function openReminderForSubscriber(id) {
-      const sub = subscribersData.find(item => item.id === id);
-      if (!sub) return;
-      const cleanPhone = normalizeWaPhone(sub.phone);
-      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(buildReminderMessage(sub))}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-
-    function copyReminderForSubscriber(id) {
-      const sub = subscribersData.find(item => item.id === id);
-      if (!sub) return;
-      copyTextSafe(buildReminderMessage(sub), `تم نسخ رسالة التذكير لـ ${sub.name}`);
-    }
+    function deleteSubscriberItem(id) { subscribersData = subscribersData.filter(item => item.id !== id); saveSubscribers(true); renderSubscribersList(); refreshAdminDueAlertBanner(); showToast('تم حذف المشترك'); }
+    function openReminderForSubscriber(id) { const sub = subscribersData.find(item => item.id === id); if (sub) window.open(`https://wa.me/${normalizeWaPhone(sub.phone)}?text=${encodeURIComponent(buildReminderMessage(sub))}`, '_blank', 'noopener,noreferrer'); }
+    function copyReminderForSubscriber(id) { const sub = subscribersData.find(item => item.id === id); if (sub) copyTextSafe(buildReminderMessage(sub), `تم نسخ رسالة التذكير لـ ${sub.name}`); }
 
     function sendRemindersToDueSubscribers() {
       const dueList = subscribersData.filter(sub => getRemainingDays(sub.renewalDate) === 1);
-      if (dueList.length === 0) {
-        showToast('لا يوجد مشتركين متبقي لهم يوم واحد على التجديد اليوم');
-        return;
-      }
-
-      const compiledText = dueList.map((sub, idx) => {
-        const cleanPhone = normalizeWaPhone(sub.phone);
-        const waLink = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(buildReminderMessage(sub))}`;
-        return `${idx + 1}) ${sub.name} (${sub.phone})\n${waLink}`;
-      }).join('\n\n');
-
-      copyTextSafe(compiledText, `تم نسخ روابط التذكير لـ ${dueList.length} مشترك متبقي لهم يوم واحد`);
+      if (dueList.length === 0) { showToast('لا يوجد مشتركين متبقي لهم يوم واحد على التجديد اليوم'); return; }
+      const compiledText = dueList.map((sub, idx) => `${idx + 1}) ${sub.name} (${sub.phone})\nhttps://wa.me/${normalizeWaPhone(sub.phone)}?text=${encodeURIComponent(buildReminderMessage(sub))}`).join('\n\n');
+      copyTextSafe(compiledText, `تم نسخ روابط التذكير لـ ${dueList.length} مشترك`);
       openReminderForSubscriber(dueList[0].id);
     }
 
-    function escapeCsvCell(val) {
-      const str = String(val ?? '').replace(/"/g, '""');
-      return `"${str}"`;
-    }
-
+    function escapeCsvCell(val) { return `"${String(val ?? '').replace(/"/g, '""')}"`; }
     function exportSubscribersCsv() {
-      if (subscribersData.length === 0) {
-        showToast('لا توجد بيانات مشتركين لتصديرها');
-        return;
-      }
+      if (!subscribersData.length) { showToast('لا توجد بيانات مشتركين لتصديرها'); return; }
       const headers = ['المعرف', 'اسم المشترك', 'رقم المشترك', 'الباقة', 'تاريخ التجديد', 'الأيام المتبقية', 'آخر تفعيل', 'حالة التأكيد', 'رابط السكرين', 'رسالة التذكير'];
-      const rows = subscribersData.map(sub => {
-        const daysLeft = getRemainingDays(sub.renewalDate);
-        return [
-          sub.id || '',
-          sub.name || '',
-          sub.phone || '',
-          sub.pkg || '',
-          normalizeDateStr(sub.renewalDate) || '',
-          daysLeft ?? '',
-          normalizeDateStr(sub.lastActivatedAt) || '',
-          sub.confirmationStatus || '',
-          sub.proofUrl || '',
-          buildReminderMessage(sub)
-        ].map(escapeCsvCell).join(',');
-      });
-      const csvContent = '\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `WE_Subscribers_${getTodayDateStrCairo()}.csv`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const rows = subscribersData.map(sub => [sub.id, sub.name, sub.phone, sub.pkg, normalizeDateStr(sub.renewalDate), getRemainingDays(sub.renewalDate) ?? '', normalizeDateStr(sub.lastActivatedAt), sub.confirmationStatus, sub.proofUrl, buildReminderMessage(sub)].map(escapeCsvCell).join(','));
+      const blob = new Blob(['\uFEFF' + [headers.map(escapeCsvCell).join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `WE_Subscribers_${getTodayDateStrCairo()}.csv`;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
       showToast(`تم تصدير ${subscribersData.length} مشترك بصيغة CSV`);
     }
-
     function exportSubscribersJson() {
       const payload = JSON.stringify(subscribersData, null, 2);
       const blob = new Blob([payload], { type: 'application/json;charset=utf-8' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `WE_Subscribers_${getTodayDateStrCairo()}.json`;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = `WE_Subscribers_${getTodayDateStrCairo()}.json`;
+      document.body.appendChild(link); link.click(); document.body.removeChild(link);
       copyTextSafe(payload, `تم تنزيل ونسخ قائمة المشتركين (${subscribersData.length})`);
     }
-
-    function triggerImportSubscribersJson() {
-      const input = document.getElementById('importSubscribersFileInput');
-      if (input) {
-        input.value = '';
-        input.click();
-      }
-    }
-
+    function triggerImportSubscribersJson() { const input = document.getElementById('importSubscribersFileInput'); if (input) { input.value = ''; input.click(); } }
     function handleImportSubscribersFile(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const file = event.target.files && event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = () => {
         try {
           const parsed = JSON.parse(String(reader.result || '[]'));
-          if (!Array.isArray(parsed)) {
-            showToast('صيغة ملف JSON غير صالحة');
-            return;
-          }
+          if (!Array.isArray(parsed)) { showToast('صيغة ملف JSON غير صالحة'); return; }
           subscribersData = parsed.map((item, index) => ({
-            id: item.id || ('sub-' + Date.now() + '-' + index),
-            name: String(item.name || '').trim(),
-            phone: String(item.phone || '').replace(/[^0-9]/g, ''),
-            pkg: String(item.pkg || '').trim(),
-            renewalDate: normalizeDateStr(item.renewalDate),
-            lastActivatedAt: normalizeDateStr(item.lastActivatedAt),
-            activationStatus: String(item.activationStatus || '').trim(),
-            confirmationStatus: String(item.confirmationStatus || '').trim(),
-            proofUrl: String(item.proofUrl || '').trim(),
-            proofAmount: Number(item.proofAmount) || 0
+            id: item.id || ('sub-' + Date.now() + '-' + index), name: String(item.name || '').trim(),
+            phone: String(item.phone || '').replace(/[^0-9]/g, ''), pkg: String(item.pkg || '').trim(),
+            renewalDate: normalizeDateStr(item.renewalDate), lastActivatedAt: normalizeDateStr(item.lastActivatedAt),
+            activationStatus: String(item.activationStatus || '').trim(), confirmationStatus: String(item.confirmationStatus || '').trim(),
+            proofUrl: String(item.proofUrl || '').trim(), proofAmount: Number(item.proofAmount) || 0
           })).filter(item => item.name && item.phone);
-
-          saveSubscribers(true);
-          renderSubscribersList();
-          refreshAdminDueAlertBanner();
-          showToast(`تم استيراد ${subscribersData.length} مشترك بنجاح`);
-        } catch (err) {
-          showToast('تعذر قراءة ملف المشتركين');
-        }
+          saveSubscribers(true); renderSubscribersList(); refreshAdminDueAlertBanner();
+          showToast(`تم استيراد ${subscribersData.length} مشترك ومزامنتهم`);
+        } catch (err) { showToast('تعذر قراءة ملف المشتركين'); }
       };
       reader.readAsText(file);
     }
 
     function renderSubscribersSummary() {
-      const bar = document.getElementById('subscribersFollowupSummaryBar');
-      if (!bar) return;
-
+      const bar = document.getElementById('subscribersFollowupSummaryBar'); if (!bar) return;
       const todayStr = getTodayDateStrCairo();
-      const totalCount = subscribersData.length;
-      const activatedTodayCount = subscribersData.filter(s => normalizeDateStr(s.lastActivatedAt) === todayStr).length;
-      const dueOneDayCount = subscribersData.filter(s => getRemainingDays(s.renewalDate) === 1).length;
-
       bar.innerHTML = `
-        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10">
-          <span class="font-black text-white block text-sm">${totalCount}</span>
-          <span class="text-[10px] text-slate-300">إجمالي المشتركين</span>
-        </div>
-        <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30">
-          <span class="font-black text-emerald-300 block text-sm">${activatedTodayCount}</span>
-          <span class="text-[10px] text-emerald-200">مفعّل اليوم</span>
-        </div>
-        <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30">
-          <span class="font-black text-amber-300 block text-sm">${dueOneDayCount}</span>
-          <span class="text-[10px] text-amber-200">متبقي يوم للتجديد</span>
-        </div>
+        <div class="p-2.5 rounded-xl bg-white/[0.03] border border-white/10"><span class="font-black text-white block text-sm">${subscribersData.length}</span><span class="text-[10px] text-slate-300">إجمالي المشتركين</span></div>
+        <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/30"><span class="font-black text-emerald-300 block text-sm">${subscribersData.filter(s => normalizeDateStr(s.lastActivatedAt) === todayStr).length}</span><span class="text-[10px] text-emerald-200">مفعّل اليوم</span></div>
+        <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30"><span class="font-black text-amber-300 block text-sm">${subscribersData.filter(s => getRemainingDays(s.renewalDate) === 1).length}</span><span class="text-[10px] text-amber-200">متبقي يوم للتجديد</span></div>
       `;
     }
 
     function sortSubscribersList(list, sortMode) {
       const copy = [...list];
-      if (sortMode === 'due-desc') {
-        return copy.sort((a, b) => (getRemainingDays(b.renewalDate) ?? 999999) - (getRemainingDays(a.renewalDate) ?? 999999));
-      }
-      if (sortMode === 'activated-desc') {
-        return copy.sort((a, b) => normalizeDateStr(b.lastActivatedAt).localeCompare(normalizeDateStr(a.lastActivatedAt)));
-      }
-      if (sortMode === 'name-asc') {
-        return copy.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
-      }
+      if (sortMode === 'due-desc') return copy.sort((a, b) => (getRemainingDays(b.renewalDate) ?? 999999) - (getRemainingDays(a.renewalDate) ?? 999999));
+      if (sortMode === 'activated-desc') return copy.sort((a, b) => normalizeDateStr(b.lastActivatedAt).localeCompare(normalizeDateStr(a.lastActivatedAt)));
+      if (sortMode === 'name-asc') return copy.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'ar'));
       return copy.sort((a, b) => (getRemainingDays(a.renewalDate) ?? 999999) - (getRemainingDays(b.renewalDate) ?? 999999));
     }
 
     function renderSubscribersList() {
       renderSubscribersSummary();
-      const box = document.getElementById('subscribersListContainer');
-      const countLabel = document.getElementById('subscribersFilterCountText');
+      const box = document.getElementById('subscribersListContainer'), countLabel = document.getElementById('subscribersFilterCountText');
       if (!box) return;
-
       const searchQuery = (document.getElementById('subscriberSearchInput')?.value || '').trim().toLowerCase();
       const sortMode = document.getElementById('subscriberSortSelect')?.value || 'due-asc';
       const dueOnly = Boolean(document.getElementById('subscriberDueOnlyCheckbox')?.checked);
@@ -2088,45 +1317,19 @@
       const filtered = subscribersData.filter(sub => {
         if (dueOnly && getRemainingDays(sub.renewalDate) !== 1) return false;
         if (actTodayOnly && normalizeDateStr(sub.lastActivatedAt) !== todayStr) return false;
-        if (searchQuery) {
-          const matchesText = [sub.name, sub.phone, sub.pkg, normalizeDateStr(sub.renewalDate)]
-            .some(v => String(v || '').toLowerCase().includes(searchQuery));
-          if (!matchesText) return false;
-        }
+        if (searchQuery && ![sub.name, sub.phone, sub.pkg, normalizeDateStr(sub.renewalDate)].some(v => String(v || '').toLowerCase().includes(searchQuery))) return false;
         return true;
       });
-
       const sortedList = sortSubscribersList(filtered, sortMode);
-      if (countLabel) {
-        countLabel.textContent = `عرض ${sortedList.length} من أصل ${subscribersData.length} مشترك`;
-      }
-
-      if (sortedList.length === 0) {
-        box.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.02] rounded-2xl border border-white/10">لا يوجد مشتركين مطابقين للعرض أو البحث الحالي.</div>`;
-        return;
-      }
+      if (countLabel) countLabel.textContent = `عرض ${sortedList.length} من أصل ${subscribersData.length} مشترك`;
+      if (!sortedList.length) { box.innerHTML = `<div class="text-center py-6 text-xs text-slate-300 bg-white/[0.02] rounded-2xl border border-white/10">لا يوجد مشتركين مطابقين للعرض أو البحث الحالي.</div>`; return; }
 
       box.innerHTML = sortedList.map(sub => {
-        const cleanRenewal = normalizeDateStr(sub.renewalDate);
-        const cleanLastAct = normalizeDateStr(sub.lastActivatedAt);
-        const daysLeft = getRemainingDays(cleanRenewal);
-        const isOneDayLeft = daysLeft === 1;
-        const isActivatedToday = cleanLastAct === todayStr;
-        const hasProof = isSafeUrl(sub.proofUrl);
-
-        const statusBadge = daysLeft === null
-          ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">غير محدد</span>`
-          : isOneDayLeft
-            ? `<span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-obsidian">متبقي يوم واحد للتجديد</span>`
-            : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">متبقي ${daysLeft} يوم</span>`;
-
-        const activationBadge = cleanLastAct
-          ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isActivatedToday ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-goldLight'}">${isActivatedToday ? 'مفعّل اليوم' : `آخر تفعيل: ${escapeHtmlAttr(cleanLastAct)}`}</span>`
-          : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400">بانتظار التفعيل</span>`;
-
-        const proofLink = hasProof
-          ? `<a href="${escapeHtmlAttr(sub.proofUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold">عرض السكرين</a>`
-          : '';
+        const cleanRenewal = normalizeDateStr(sub.renewalDate), cleanLastAct = normalizeDateStr(sub.lastActivatedAt);
+        const daysLeft = getRemainingDays(cleanRenewal), isOneDayLeft = daysLeft === 1, isActivatedToday = cleanLastAct === todayStr;
+        const statusBadge = daysLeft === null ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">غير محدد</span>` : isOneDayLeft ? `<span class="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-amber-400 text-obsidian">متبقي يوم واحد للتجديد</span>` : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-slate-200">متبقي ${daysLeft} يوم</span>`;
+        const activationBadge = cleanLastAct ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isActivatedToday ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-white/10 text-goldLight'}">${isActivatedToday ? 'مفعّل اليوم' : `آخر تفعيل: ${escapeHtmlAttr(cleanLastAct)}`}</span>` : `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-slate-400">بانتظار التفعيل</span>`;
+        const proofLink = isSafeUrl(sub.proofUrl) ? `<a href="${escapeHtmlAttr(sub.proofUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 font-bold">عرض السكرين</a>` : '';
 
         return `
           <div class="p-3 rounded-2xl border ${isOneDayLeft ? 'border-amber-400/70 bg-amber-500/10' : 'border-white/10 bg-white/[0.03]'} flex flex-col gap-2.5 text-xs">
@@ -2135,41 +1338,22 @@
                 <div class="flex items-center gap-2 flex-wrap mb-1">
                   <span class="font-black text-white">${escapeHtmlAttr(sub.name)}</span>
                   <span dir="ltr" class="font-mono text-goldLight">${escapeHtmlAttr(sub.phone)}</span>
-                  ${statusBadge}
-                  ${activationBadge}
+                  ${statusBadge} ${activationBadge}
                 </div>
-                <div class="text-[11px] text-slate-300">
-                  الباقة: <strong class="text-white">${escapeHtmlAttr(sub.pkg)}</strong> • تاريخ التجديد: <span dir="ltr" class="font-mono">${escapeHtmlAttr(cleanRenewal)}</span>
-                </div>
+                <div class="text-[11px] text-slate-300">الباقة: <strong class="text-white">${escapeHtmlAttr(sub.pkg)}</strong> • تاريخ التجديد: <span dir="ltr" class="font-mono">${escapeHtmlAttr(cleanRenewal)}</span></div>
               </div>
-
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="openReminderForSubscriber('${sub.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1 cursor-pointer">
-                  <i class="fa-brands fa-whatsapp"></i>
-                  <span>تذكير</span>
-                </button>
-                <button type="button" onclick="copyReminderForSubscriber('${sub.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer" title="نسخ الرسالة">
-                  <i class="fa-regular fa-copy"></i>
-                </button>
-                <button type="button" onclick="deleteSubscriberItem('${sub.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer" title="حذف">
-                  <i class="fa-solid fa-trash-can"></i>
-                </button>
+                <button type="button" onclick="openReminderForSubscriber('${sub.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center gap-1 cursor-pointer"><i class="fa-brands fa-whatsapp"></i><span>تذكير</span></button>
+                <button type="button" onclick="copyReminderForSubscriber('${sub.id}')" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer"><i class="fa-regular fa-copy"></i></button>
+                <button type="button" onclick="deleteSubscriberItem('${sub.id}')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 cursor-pointer"><i class="fa-solid fa-trash-can"></i></button>
               </div>
             </div>
-
             <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-              <span class="text-slate-400 text-[10px]">
-                ${cleanLastAct ? `تم التفعيل بتاريخ: <strong class="text-slate-200 font-mono">${escapeHtmlAttr(cleanLastAct)}</strong>` : 'لم يتم تسجيل تفعيل بعد'}
-              </span>
+              <span class="text-slate-400 text-[10px]">${cleanLastAct ? `تم التفعيل بتاريخ: <strong class="text-slate-200 font-mono">${escapeHtmlAttr(cleanLastAct)}</strong>` : 'لم يتم تسجيل تفعيل بعد'}</span>
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${proofLink}
-                <button type="button" onclick="confirmMonthlyPackageActivation('${sub.id}', true)" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black flex items-center gap-1 cursor-pointer">
-                  <i class="fa-solid fa-check-double"></i>
-                  <span>تم التفعيل (+30 يوم)</span>
-                </button>
-                <button type="button" onclick="confirmMonthlyPackageActivation('${sub.id}', false)" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-emerald-300 font-bold cursor-pointer">
-                  تأكيد صامت
-                </button>
+                <button type="button" onclick="confirmMonthlyPackageActivation('${sub.id}', true)" class="px-2.5 py-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black flex items-center gap-1 cursor-pointer"><i class="fa-solid fa-check-double"></i><span>تم التفعيل (+30 يوم)</span></button>
+                <button type="button" onclick="confirmMonthlyPackageActivation('${sub.id}', false)" class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-emerald-300 font-bold cursor-pointer">تأكيد صامت</button>
               </div>
             </div>
           </div>
@@ -2179,31 +1363,18 @@
 
     let toastTimer = null;
     function showToast(msg) {
-      const box = document.getElementById('toastBox');
-      const text = document.getElementById('toastMessage');
-      text.textContent = msg;
-      box.classList.remove('opacity-0', '-translate-y-4');
-      box.classList.add('opacity-100', 'translate-y-0');
-
+      const box = document.getElementById('toastBox'), text = document.getElementById('toastMessage');
+      text.textContent = msg; box.classList.remove('opacity-0', '-translate-y-4'); box.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        box.classList.remove('opacity-100', 'translate-y-0');
-        box.classList.add('opacity-0', '-translate-y-4');
-      }, 2800);
+      toastTimer = setTimeout(() => { box.classList.remove('opacity-100', 'translate-y-0'); box.classList.add('opacity-0', '-translate-y-4'); }, 2800);
     }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeQrModal();
-        closeEditModal();
-        closeAdminAuthModal();
-      }
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeQrModal(); closeEditModal(); closeAdminAuthModal(); } });
 
     function initApp() {
       if (appInitialized) return;
       appInitialized = true;
-
+      clearLegacyLocalStorage();
       loadProfileFromStorage();
       loadSubscribers();
       updateAdvisorRecommendation();
@@ -2214,4 +1385,3 @@
   </script>
 </body>
 </html>
-```[cite: 11]
